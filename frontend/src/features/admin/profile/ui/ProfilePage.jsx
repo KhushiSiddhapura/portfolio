@@ -4,8 +4,16 @@ import Button from '../../../../shared/ui/Button';
 import Loader from '../../../../shared/ui/Loader';
 
 export const ProfileManagementPage = () => {
-  const { profile, setProfile, loading, saving, handleSave, addEducation, removeEducation } =
-    useAdminProfile();
+  const {
+    profile,
+    setProfile,
+    loading,
+    saving,
+    handleSave,
+    addEducation,
+    updateEducation,
+    removeEducation,
+  } = useAdminProfile();
 
   if (loading || !profile) {
     return <Loader text="Loading profile manager..." className="py-12" />;
@@ -157,8 +165,8 @@ export const ProfileManagementPage = () => {
           </div>
         </div>
 
-        <div className="p-6 rounded-2xl border border-[var(--border)] bg-[var(--card)] space-y-4">
-          <div className="flex items-center justify-between border-b border-[var(--border)] pb-2">
+        <div className="p-4 sm:p-6 rounded-2xl border border-[var(--border)] bg-[var(--card)] space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-2">
             <h3 className="font-bold text-sm text-[var(--text)] flex items-center gap-2">
               <GraduationCap className="w-4 h-4 text-[var(--primary)]" />
               Education Records
@@ -169,58 +177,96 @@ export const ProfileManagementPage = () => {
           </div>
 
           <div className="space-y-4">
-            {(profile.education || []).map((edu, idx) => (
-              <div key={idx} className="p-4 rounded-xl border border-[var(--border)] bg-[var(--surface)] space-y-3">
-                <div className="flex justify-between items-center">
-                  <span className="font-bold text-xs text-[var(--primary)]">Record #{idx + 1}</span>
-                  <button
-                    type="button"
-                    onClick={() => removeEducation(idx)}
-                    className="text-red-500 hover:text-red-700 p-1 cursor-pointer"
-                  >
-                    <Trash2 className="w-3.5 h-3.5" />
-                  </button>
+            {(profile.education || []).length === 0 ? (
+              <p className="text-xs text-[var(--text-muted)] italic py-2">
+                No education records added yet. Click &quot;Add Education&quot; to add one.
+              </p>
+            ) : (
+              (profile.education || []).map((edu, idx) => (
+                <div key={edu._id || idx} className="p-4 rounded-xl border border-[var(--border)] bg-[var(--surface)] space-y-3">
+                  <div className="flex justify-between items-center">
+                    <span className="font-bold text-xs text-[var(--primary)]">Record #{idx + 1}</span>
+                    <button
+                      type="button"
+                      onClick={() => removeEducation(idx)}
+                      className="text-red-500 hover:text-red-700 p-1 cursor-pointer"
+                      title="Remove Education"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <label className="block text-[11px] font-semibold uppercase text-[var(--text-secondary)] mb-1">
+                        Degree / Course
+                      </label>
+                      <input
+                        type="text"
+                        value={edu.degree || ''}
+                        onChange={(e) => updateEducation(idx, 'degree', e.target.value)}
+                        placeholder="e.g. B.Tech in Information Technology"
+                        className="w-full text-xs rounded-lg bg-[var(--card)] border border-[var(--border)] px-3 py-2 text-[var(--text)]"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-[11px] font-semibold uppercase text-[var(--text-secondary)] mb-1">
+                        Institution / Board
+                      </label>
+                      <input
+                        type="text"
+                        value={edu.institution || ''}
+                        onChange={(e) => updateEducation(idx, 'institution', e.target.value)}
+                        placeholder="e.g. Birla Vishvakarma Mahavidyalaya (BVM)"
+                        className="w-full text-xs rounded-lg bg-[var(--card)] border border-[var(--border)] px-3 py-2 text-[var(--text)]"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <label className="block text-[11px] font-semibold uppercase text-[var(--text-secondary)] mb-1">
+                        Duration / Year
+                      </label>
+                      <input
+                        type="text"
+                        value={edu.duration || ''}
+                        onChange={(e) => updateEducation(idx, 'duration', e.target.value)}
+                        placeholder="e.g. 2025 – 2029 / Pursuing"
+                        className="w-full text-xs rounded-lg bg-[var(--card)] border border-[var(--border)] px-3 py-2 text-[var(--text)]"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-[11px] font-semibold uppercase text-[var(--text-secondary)] mb-1">
+                        Score / CGPA
+                      </label>
+                      <input
+                        type="text"
+                        value={edu.score || ''}
+                        onChange={(e) => updateEducation(idx, 'score', e.target.value)}
+                        placeholder="e.g. CGPA: 8.52 / 10 or Score: 92%"
+                        className="w-full text-xs rounded-lg bg-[var(--card)] border border-[var(--border)] px-3 py-2 text-[var(--text)]"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-[11px] font-semibold uppercase text-[var(--text-secondary)] mb-1">
+                      Description
+                    </label>
+                    <textarea
+                      rows={2}
+                      value={edu.description || ''}
+                      onChange={(e) => updateEducation(idx, 'description', e.target.value)}
+                      placeholder="Core subjects, coursework, or academic focus..."
+                      className="w-full text-xs rounded-lg bg-[var(--card)] border border-[var(--border)] p-2.5 text-[var(--text)] resize-y"
+                    />
+                  </div>
                 </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <input
-                    type="text"
-                    value={edu.degree || ''}
-                    onChange={(e) => {
-                      const updated = [...profile.education];
-                      updated[idx].degree = e.target.value;
-                      setProfile({ ...profile, education: updated });
-                    }}
-                    placeholder="Degree (e.g. B.Tech in Information Technology)"
-                    className="text-xs rounded-lg bg-[var(--card)] border border-[var(--border)] px-3 py-2 text-[var(--text)]"
-                  />
-
-                  <input
-                    type="text"
-                    value={edu.institution || ''}
-                    onChange={(e) => {
-                      const updated = [...profile.education];
-                      updated[idx].institution = e.target.value;
-                      setProfile({ ...profile, education: updated });
-                    }}
-                    placeholder="Institution (e.g. Birla Vishvakarma Mahavidyalaya)"
-                    className="text-xs rounded-lg bg-[var(--card)] border border-[var(--border)] px-3 py-2 text-[var(--text)]"
-                  />
-                </div>
-
-                <input
-                  type="text"
-                  value={edu.duration || ''}
-                  onChange={(e) => {
-                    const updated = [...profile.education];
-                    updated[idx].duration = e.target.value;
-                    setProfile({ ...profile, education: updated });
-                  }}
-                  placeholder="Duration (e.g. Pursuing / 2023 - 2027)"
-                  className="w-full text-xs rounded-lg bg-[var(--card)] border border-[var(--border)] px-3 py-2 text-[var(--text)]"
-                />
-              </div>
-            ))}
+              ))
+            )}
           </div>
         </div>
 
