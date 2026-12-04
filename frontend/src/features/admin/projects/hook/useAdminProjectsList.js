@@ -21,7 +21,7 @@ export const useAdminProjectsList = () => {
 
       const items = await adminProjectsApi.getProjects(params);
       setProjects(items || []);
-    } catch (err) {
+    } catch {
       toast.error("Failed to load projects");
     } finally {
       setLoading(false);
@@ -40,7 +40,7 @@ export const useAdminProjectsList = () => {
         prev.map((p) => (p._id === id ? { ...p, status: newStatus } : p)),
       );
       toast.success(`Project changed to ${newStatus}`);
-    } catch (err) {
+    } catch {
       toast.error("Failed to update project status");
     }
   };
@@ -58,7 +58,7 @@ export const useAdminProjectsList = () => {
       toast.success(
         `Project ${!currentFeatured ? "marked as featured" : "removed from featured"}`,
       );
-    } catch (err) {
+    } catch {
       toast.error("Failed to update featured flag");
     }
   };
@@ -68,7 +68,7 @@ export const useAdminProjectsList = () => {
       const cloned = await adminProjectsApi.duplicateProject(id);
       toast.success("Project duplicated successfully");
       setProjects((prev) => [cloned, ...prev]);
-    } catch (err) {
+    } catch {
       toast.error("Failed to duplicate project");
     }
   };
@@ -81,7 +81,7 @@ export const useAdminProjectsList = () => {
       toast.success("Project deleted successfully");
       setProjects((prev) => prev.filter((p) => p._id !== deleteId));
       setDeleteId(null);
-    } catch (err) {
+    } catch {
       toast.error("Failed to delete project");
     } finally {
       setDeleting(false);

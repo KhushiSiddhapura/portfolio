@@ -19,8 +19,6 @@
     --border: #E4E4E7;
     --border-strong: #D4D4D8;
 
-    --success: #15803D;
-    --warning: #B45309;
     --danger: #DC2626;
   }
 
@@ -37,32 +35,11 @@
   }
 }
 
-/* Custom theme mapping utility classes */
 .bg-background { background-color: var(--background); }
-.bg-surface { background-color: var(--surface); }
-.bg-surface-alt { background-color: var(--surface-alt); }
-.bg-card { background-color: var(--card); }
-
-.bg-primary { background-color: var(--primary); }
-.bg-primary-hover:hover { background-color: var(--primary-hover); }
 .bg-primary-soft { background-color: var(--primary-soft); }
-
 .text-primary { color: var(--primary); }
 .text-text { color: var(--text); }
-.text-secondary { color: var(--text-secondary); }
-.text-muted { color: var(--text-muted); }
 
-.border-border { border-color: var(--border); }
-.border-strong { border-color: var(--border-strong); }
-.border-primary-border { border-color: var(--primary-border); }
-
-/* SVG Curve fills */
-.fill-background { fill: var(--background); }
-.fill-surface { fill: var(--surface); }
-.fill-surface-alt { fill: var(--surface-alt); }
-.fill-card { fill: var(--card); }
-
-/* Smooth animations & keyframes */
 @keyframes float-gentle {
   0%, 100% {
     transform: translateY(0px) rotate(0deg);
@@ -72,61 +49,8 @@
   }
 }
 
-@keyframes float-reverse {
-  0%, 100% {
-    transform: translateY(0px) rotate(0deg);
-  }
-  50% {
-    transform: translateY(10px) rotate(-1deg);
-  }
-}
-
-@keyframes morph-blob {
-  0%, 100% {
-    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
-  }
-  50% {
-    border-radius: 40% 60% 70% 30% / 50% 60% 40% 60%;
-  }
-}
-
-@keyframes pulse-glow {
-  0%, 100% {
-    opacity: 0.25;
-    transform: scale(0.98);
-  }
-  50% {
-    opacity: 0.55;
-    transform: scale(1.04);
-  }
-}
-
 .animate-float {
   animation: float-gentle 5s ease-in-out infinite;
-}
-
-.animate-float-reverse {
-  animation: float-reverse 6s ease-in-out infinite;
-}
-
-.animate-morph {
-  animation: morph-blob 9s ease-in-out infinite;
-}
-
-.animate-pulse-glow {
-  animation: pulse-glow 4s ease-in-out infinite;
-}
-
-/* Glassmorphic & Curvy Utilities */
-.glass-panel {
-  background: color-mix(in srgb, var(--card) 85%, transparent);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid var(--border);
-}
-
-.curvy-glow {
-  box-shadow: 0 10px 30px -10px color-mix(in srgb, var(--primary) 25%, transparent);
 }
 
 /* Custom clean scrollbar */
@@ -157,7 +81,13 @@
     print-color-adjust: exact !important;
   }
 
+  html,
   body {
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
     background: #FFFFFF !important;
     color: #000000 !important;
     font-size: 11pt;
@@ -165,6 +95,7 @@
 
   /* Only hide website navigation and non-print controls, NOT resume document header */
   .print\:hidden,
+  .Toastify,
   button {
     display: none !important;
   }
@@ -173,22 +104,24 @@
     padding: 0 !important;
     margin: 0 !important;
     max-width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
   }
 
   .resume-print-shell {
-    width: 186mm !important;
+    width: 100% !important;
     max-width: 186mm !important;
     margin: 0 auto !important;
     padding: 0 !important;
   }
 
   .resume-a4-sheet {
-    width: 186mm !important;
+    width: 100% !important;
     max-width: 186mm !important;
-    min-height: 281mm !important;
-    padding: 8mm !important;
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 6mm !important;
     box-sizing: border-box !important;
-    overflow: hidden;
   }
 
   .resume-a4-grid {

@@ -17,7 +17,7 @@ export const useAdminSkills = () => {
     try {
       const items = await adminSkillsApi.getSkills();
       setSkills(items || []);
-    } catch (err) {
+    } catch {
       toast.error("Failed to load skills");
     } finally {
       setLoading(false);
@@ -83,7 +83,7 @@ export const useAdminSkills = () => {
       toast.success(
         `Skill visibility ${!skill.isVisible ? "enabled" : "disabled"}`,
       );
-    } catch (err) {
+    } catch {
       toast.error("Failed to toggle visibility");
     }
   };
@@ -95,7 +95,7 @@ export const useAdminSkills = () => {
       toast.success("Skill deleted successfully");
       setSkills(skills.filter((s) => s._id !== deleteId));
       setDeleteId(null);
-    } catch (err) {
+    } catch {
       toast.error("Failed to delete skill");
     }
   };
@@ -116,7 +116,6 @@ export const useAdminSkills = () => {
     handleSubmit,
     handleToggleVisibility,
     confirmDelete,
-    refetch: fetchSkills,
   };
 };
 

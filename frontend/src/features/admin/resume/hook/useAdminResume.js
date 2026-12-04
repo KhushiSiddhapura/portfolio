@@ -14,21 +14,11 @@ export const useAdminResume = () => {
     try {
       const data = await adminResumeApi.getProfile();
       setProfile(data);
-      setResumeSummary(
-        data.resumeSummary ||
-          data.heroIntroduction ||
-          "I am a Full Stack Developer and 2nd year B.Tech Information Technology student at Birla Vishvakarma Mahavidyalaya (CGPA: 8.52/10).",
-      );
+      setResumeSummary(data.resumeSummary || data.heroIntroduction || "");
       setResumeActivities(
-        Array.isArray(data.resumeActivities) && data.resumeActivities.length > 0
-          ? data.resumeActivities
-          : [
-              "Active volunteer participating in NSS (National Service Scheme).",
-              "Attended live college workshops on MERN stack & web applications security.",
-              "Personal interests: Reading, Travelling, and Music.",
-            ],
+        Array.isArray(data.resumeActivities) ? data.resumeActivities : [],
       );
-    } catch (err) {
+    } catch {
       toast.error("Failed to load profile");
     } finally {
       setLoading(false);
@@ -121,7 +111,6 @@ export const useAdminResume = () => {
     removeActivity,
     saveResumeContent,
     handleFileUpload,
-    refetch: fetchProfile,
   };
 };
 

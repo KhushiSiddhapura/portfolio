@@ -33,7 +33,6 @@ export const useContact = () => {
     handleSubmit: handleSubmit(onSend),
     errors,
     loading: isSubmitting,
-    reset,
   };
 };
 

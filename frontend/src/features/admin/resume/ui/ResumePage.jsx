@@ -1,4 +1,3 @@
-import React from 'react';
 import { Link } from 'react-router-dom';
 import {
   Upload,
@@ -234,7 +233,7 @@ export const ResumeManagementPage = () => {
           </div>
         )}
 
-        <div className="relative border-2 border-dashed border-[var(--border)] hover:border-[var(--primary)] rounded-xl p-8 text-center bg-[var(--surface)] transition-all cursor-pointer group">
+        <div className="relative border-2 border-dashed border-[var(--border)] hover:border-[var(--primary)] rounded-xl p-5 sm:p-8 text-center bg-[var(--surface)] transition-all cursor-pointer group">
           <input
             type="file"
             accept="application/pdf"

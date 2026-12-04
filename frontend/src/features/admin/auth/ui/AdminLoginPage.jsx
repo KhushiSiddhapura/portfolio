@@ -1,4 +1,3 @@
-import React from 'react';
 import {Lock, Mail, Eye, EyeOff, Shield} from 'lucide-react';
 import useAdminLogin from '../hook/useAdminLogin';
 import Button from '../../../../shared/ui/Button';
@@ -15,12 +14,12 @@ export const AdminLoginPage = () => {
 
   return (
     <div className="min-h-screen w-full flex items-center justify-center p-4 bg-[var(--surface)] text-[var(--text)] transition-colors">
-      <div className="w-full max-w-md p-8 rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-md space-y-6">
+      <div className="w-full max-w-md p-5 sm:p-8 rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-md space-y-6">
         <div className="text-center space-y-2">
           <div className="w-12 h-12 rounded-xl bg-[var(--primary)] text-white mx-auto flex items-center justify-center font-bold text-xl shadow-xs">
             K
           </div>
-          <h1 className="text-2xl font-bold tracking-tight text-[var(--text)]">
+          <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[var(--text)]">
             Admin Authentication
           </h1>
         </div>

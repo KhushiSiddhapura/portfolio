@@ -7,7 +7,7 @@ export const useProjects = (initialCategory = "All") => {
   const [selectedCategory, setSelectedCategory] = useState(initialCategory);
   const [page, setPage] = useState(1);
 
-  const { data, isLoading, error, refetch } = useQuery({
+  const { data, isLoading, refetch } = useQuery({
     queryKey: ["projects", selectedCategory, search, page],
     queryFn: async () => {
       const params = {
@@ -20,7 +20,6 @@ export const useProjects = (initialCategory = "All") => {
       const res = await projectsApi.getProjects(params);
       return {
         projects: res.data || [],
-        total: res.total || 0,
         totalPages: res.pages || 1,
         currentPage: page,
       };
@@ -29,11 +28,9 @@ export const useProjects = (initialCategory = "All") => {
 
   return {
     projects: data?.projects || [],
-    total: data?.total || 0,
     totalPages: data?.totalPages || 1,
     currentPage: data?.currentPage || page,
     loading: isLoading,
-    error: error ? error.response?.data?.message || error.message : null,
     search,
     setSearch,
     selectedCategory,

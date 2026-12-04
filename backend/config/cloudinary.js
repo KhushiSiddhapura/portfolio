@@ -44,15 +44,5 @@ export const uploadToCloudinary = async (fileBuffer, options = {}) => {
   });
 };
 
-export const deleteFromCloudinary = async (publicId, resourceType = 'image') => {
-  if (!isConfigured || !publicId) return null;
-  try {
-    return await cloudinary.uploader.destroy(publicId, { resource_type: resourceType });
-  } catch (err) {
-    console.error(`Error deleting ${publicId} from Cloudinary:`, err.message);
-    return null;
-  }
-};
-
 export default cloudinary;
 

@@ -10,14 +10,14 @@ export const ExperiencePage = () => {
   }
 
   return (
-    <div className="w-full py-12 md:py-20">
-      <div className="max-w-250 mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+    <div className="w-full py-8 sm:py-12 md:py-20">
+      <div className="max-w-250 mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-12">
         <div className="space-y-3">
           <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">
             <Briefcase className="w-3.5 h-3.5" />
             <span>Career & Practical Experience</span>
           </div>
-          <h1 className="text-3xl sm:text-5xl font-extrabold text-[var(--text)] tracking-tight">
+          <h1 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-[var(--text)] tracking-tight leading-tight">
             Experience Timeline
           </h1>
           <p className="text-sm sm:text-base text-[var(--text-secondary)] max-w-2xl leading-relaxed">
@@ -25,25 +25,25 @@ export const ExperiencePage = () => {
           </p>
         </div>
 
-        <div className="relative border-l-2 border-[var(--primary-border)] ml-3 sm:ml-4 pl-6 sm:pl-8 space-y-10">
+        <div className="relative border-l-2 border-[var(--primary-border)] ml-2 sm:ml-4 pl-6 sm:pl-8 space-y-6 sm:space-y-10">
           {experience.map((item) => (
             <div key={item._id} className="relative group">
               <span className="absolute -left-7.75 sm:-left-9.75 top-1.5 w-4 h-4 rounded-full bg-[var(--background)] border-2 border-[var(--primary)] group-hover:scale-125 transition-transform" />
 
-              <div className="p-6 rounded-xl border border-[var(--border)] bg-[var(--card)] space-y-3 shadow-2xs">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-                  <h3 className="font-bold text-lg text-[var(--text)]">{item.position}</h3>
-                  <span className="text-xs font-semibold px-2.5 py-1 rounded-md bg-[var(--surface-alt)] text-[var(--primary)] border border-[var(--primary-border)] self-start sm:self-auto">
+              <div className="p-4 sm:p-6 rounded-xl border border-[var(--border)] bg-[var(--card)] space-y-3 shadow-2xs">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-1">
+                  <h3 className="font-bold text-base sm:text-lg text-[var(--text)]">{item.position}</h3>
+                  <span className="text-xs font-semibold px-2.5 py-1 rounded-md bg-[var(--surface-alt)] text-[var(--primary)] border border-[var(--primary-border)] self-start sm:self-auto shrink-0">
                     {item.startDate} {item.endDate ? `- ${item.endDate}` : '(Current)'}
                   </span>
                 </div>
 
-                <div className="flex items-center gap-4 text-xs font-medium text-[var(--text-muted)]">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs font-medium text-[var(--text-muted)]">
                   <span className="flex items-center gap-1 text-[var(--primary)] font-medium">
-                    <Building className="w-3.5 h-3.5" /> {item.organization}
+                    <Building className="w-3.5 h-3.5 shrink-0" /> {item.organization}
                   </span>
                   <span className="flex items-center gap-1">
-                    <MapPin className="w-3.5 h-3.5" /> {item.location || 'Online / Remote'}
+                    <MapPin className="w-3.5 h-3.5 shrink-0" /> {item.location || 'Online / Remote'}
                   </span>
                 </div>
 

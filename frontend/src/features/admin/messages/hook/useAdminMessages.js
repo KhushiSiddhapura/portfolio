@@ -21,7 +21,7 @@ export const useAdminMessages = () => {
       const res = await adminMessagesApi.getMessages(params);
       setMessages(res.data || []);
       setUnreadCount(res.unreadCount || 0);
-    } catch (err) {
+    } catch {
       toast.error("Failed to load contact messages");
     } finally {
       setLoading(false);
@@ -46,7 +46,7 @@ export const useAdminMessages = () => {
         setViewingMessage({ ...viewingMessage, isRead: newStatus });
       }
       toast.info(`Message marked as ${newStatus ? "read" : "unread"}`);
-    } catch (err) {
+    } catch {
       toast.error("Failed to update read state");
     }
   };
@@ -69,7 +69,7 @@ export const useAdminMessages = () => {
       if (viewingMessage?._id === deleteId) {
         setViewingMessage(null);
       }
-    } catch (err) {
+    } catch {
       toast.error("Failed to delete message");
     }
   };

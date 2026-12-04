@@ -11,74 +11,77 @@ import VisibleLongWave from '../../../shared/components/svg/VisibleLongWave';
 import { Skeleton } from '../../../shared/ui/Loader';
 
 export const HomePage = () => {
-  const {
-    profile,
-    featuredProjects,
-    skillsGrouped,
-    experience,
-    achievements,
-    loading,
-    contactForm,
-    setContactForm,
-    submittingContact,
-    handleContactSubmit,
-  } = useHome();
+  const { profile, featuredProjects, skillsGrouped, loading } = useHome();
 
   return (
     <div className="w-full overflow-hidden">
-      {/* 1. HERO SECTION WITH CENTER PHOTO & BALANCED TYPOGRAPHY */}
-      <section className="relative pb-24 md:pb-32 bg-(var(--background)) overflow-hidden max-w-full">
-        {/* Ambient Dark Nebula / Soft Radiant Purple Glow in Center */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-150 h-100 bg-linear-to-tr from-purple-700/20 via-fuchsia-600/15 to-indigo-600/15 rounded-full blur-[130px] pointer-events-none select-none opacity-70 dark:opacity-50" />
+      {/* 1. HERO SECTION - AESTHETIC & EDITORIAL */}
+      <section className="relative bg-[var(--background)] overflow-hidden max-w-full">
+        {/* Soft Aesthetic Aurora & Diffused Glow Background */}
+        <div className="absolute inset-0 pointer-events-none overflow-hidden">
+          <div className="absolute -top-24 -left-20 w-[22rem] h-[22rem] sm:w-[34rem] sm:h-[34rem] rounded-full bg-linear-to-br from-purple-400/20 via-fuchsia-300/10 to-transparent blur-[90px] sm:blur-[110px]" />
+          <div className="absolute bottom-0 right-[2%] w-[24rem] h-[24rem] sm:w-[36rem] sm:h-[36rem] rounded-full bg-linear-to-tl from-[var(--primary)]/25 via-violet-400/15 to-indigo-300/10 blur-[100px] sm:blur-[120px]" />
+          <div className="absolute top-1/3 left-1/3 w-[18rem] h-[14rem] sm:w-[26rem] sm:h-[20rem] rounded-full bg-indigo-400/10 blur-[80px] sm:blur-[100px]" />
+          <div className="absolute inset-0 bg-linear-to-b from-transparent via-[var(--primary)]/[0.02] to-[var(--primary)]/[0.06]" />
+        </div>
 
-        {/* Center Stage Container with Overflow Guard */}
-        <div className="relative max-w-275 mx-auto px-4 min-h-100 sm:min-h-115 md:min-h-125 flex flex-col items-center justify-end z-10 select-none overflow-hidden">
-          {/* Toned Down, Responsive Background Typography */}
-          <div className="absolute top-[20%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-full overflow-hidden text-center pointer-events-none select-none z-0 px-4">
-            <h1
-              className="font-black tracking-tight uppercase leading-none select-none whitespace-nowrap bg-linear-to-r from-purple-500/25 via-violet-400/20 to-indigo-500/25 dark:from-purple-400/15 dark:via-fuchsia-400/15 dark:to-indigo-400/15 bg-clip-text text-transparent"
-              style={{ fontSize: 'clamp(1.5rem, 8vw, 7.5rem)' }}
-            >
-              KHUSHI SIDDHAPURA
+        {/* Center Stage Container */}
+        <div className="relative max-w-275 mx-auto px-4 sm:px-6 pt-8 sm:pt-0 pb-10 min-h-[430px] sm:min-h-[460px] md:min-h-[500px] flex flex-col items-center sm:items-start justify-end z-10 select-none overflow-hidden">
+          {/* Editorial Typography + Tagline Block */}
+          <div className="relative sm:absolute sm:top-[52%] md:top-[54%] sm:left-0 sm:-translate-y-1/2 w-full max-w-full overflow-hidden text-center sm:text-left pointer-events-none select-none z-20 sm:z-0 px-1 sm:px-6 space-y-2 sm:space-y-3">
+            {/* Minimal Eyebrow Role Label */}
+            <div className="inline-flex items-center justify-center sm:justify-start gap-2.5">
+              <span className="hidden sm:inline-block w-7 h-[1.5px] rounded-full bg-linear-to-r from-[var(--primary)] to-violet-400" />
+              <span className="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.18em] sm:tracking-[0.22em] text-[var(--primary)]/90">
+                Full-Stack Developer &bull; UI/UX Crafter
+              </span>
+            </div>
+
+            {/* Main Display Name */}
+            <h1 className="font-black tracking-[-0.035em] uppercase leading-[0.94] select-none bg-linear-to-r from-purple-600/95 via-violet-500/75 to-indigo-400/55 bg-clip-text text-transparent text-[clamp(2.15rem,10.5vw,3.35rem)] sm:text-[clamp(2.8rem,7.2vw,4.75rem)] md:text-[clamp(3.75rem,7.6vw,5.75rem)] lg:text-[clamp(5.25rem,8.2vw,8.75rem)]">
+              KHUSHI <br />
+              SIDDHAPURA
             </h1>
+
+            {/* Soft Aesthetic One-Line Hook */}
+            <p className="text-xs sm:text-sm font-medium text-[var(--text-secondary)]/85 max-w-xs sm:max-w-md mx-auto sm:mx-0 tracking-wide leading-relaxed">
+              Turning thoughtful design into clean, scalable web experiences.
+            </p>
           </div>
 
-          {/* Central High-Res Portrait Card of Khushi */}
-          <div className="relative z-10 flex flex-col items-center justify-end w-full">
+          {/* Right-Aligned Portrait with Soft Backlit Rim Glow */}
+          <div className="relative z-10 flex flex-col items-center sm:items-end justify-end w-full mt-2 sm:mt-0">
+            <div className="absolute bottom-8 sm:bottom-12 right-auto sm:right-8 w-60 h-60 sm:w-88 sm:h-88 md:w-96 md:h-96 bg-linear-to-tr from-[var(--primary)]/30 via-fuchsia-400/15 to-indigo-300/20 rounded-full blur-3xl opacity-80 pointer-events-none" />
 
-      {/* Ambient Aura */}
-      <div className="absolute bottom-10 w-[75%] h-[65%]
-        bg-linear-to-tr from-[var(--primary)]/20
-        via-purple-500/10 to-transparent rounded-full
-        blur-3xl opacity-60 pointer-events-none"
-      />
-
-      <img
-        src="/khushi.png"
-        alt={profile?.name || 'Khushi Siddhapura'}
-        className="relative z-10 translate-y-20 sm:translate-y-24 md:translate-y-28
-  h-95 sm:h-120 md:h-125 lg:h-140
-  w-auto max-w-full object-contain object-bottom
-  select-none pointer-events-none"
-      />
-    </div>
+            <img
+              src="/khushi.png"
+              alt={profile?.name || 'Khushi Siddhapura'}
+              className="relative z-10 translate-y-12 sm:translate-y-20 md:translate-y-8 h-72 sm:h-104 md:h-116 lg:h-120 w-auto max-w-full object-contain object-bottom select-none pointer-events-none"
+            />
+          </div>
         </div>
+
         {/* Sweeping Visible Long Wave at the Bottom */}
         <div className="absolute bottom-0 inset-x-0 z-20">
-          <VisibleLongWave fill="var(--surface)" height="84px" accentColor="#7C3AED" secondaryColor="#8B5CF6" />
+          <VisibleLongWave
+            fill="var(--surface)"
+            height="clamp(52px, 8vw, 84px)"
+            accentColor="#7C3AED"
+            secondaryColor="#8B5CF6"
+          />
         </div>
       </section>
 
       {/* 2. ABOUT PREVIEW SECTION */}
-      <section className="py-20 bg-[var(--surface)] relative">
-        <div className="max-w-300 mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <section className="bg-[var(--surface)] relative pt-6 sm:pt-4">
+        <div className="max-w-300 mx-auto pb-20 sm:pb-24 px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-center">
             <div className="lg:col-span-5 space-y-4">
               <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>About Developer</span>
               </div>
-              <h2 className="text-3xl font-extrabold text-[var(--text)] tracking-tight">
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[var(--text)] tracking-tight leading-tight">
                 Curiosity, Problem-Solving & Hands-on Development
               </h2>
               <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
@@ -141,26 +144,26 @@ export const HomePage = () => {
         </div>
 
         <div className="absolute bottom-0 inset-x-0">
-          <VisibleLongWave fill="var(--background)" height="80px" accentColor="#6D28D9" secondaryColor="#A78BFA" />
+          <VisibleLongWave fill="var(--background)" height="clamp(50px, 8vw, 80px)" accentColor="#6D28D9" secondaryColor="#A78BFA" />
         </div>
       </section>
 
       {/* 3. FEATURED PROJECTS SECTION */}
-      <section className="py-24 bg-[var(--background)] relative">
+      <section className="pt-14 pb-20 sm:py-24 bg-[var(--background)] relative">
         <div className="max-w-300 mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-12 gap-4">
             <div>
               <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--primary)] mb-2">
                 <Code2 className="w-3.5 h-3.5" />
                 <span>Selected Works</span>
               </div>
-              <h2 className="text-3xl font-extrabold text-[var(--text)] tracking-tight">
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[var(--text)] tracking-tight">
                 Featured Projects
               </h2>
             </div>
             <Link
               to="/projects"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--primary)] hover:text-[var(--primary-hover)]"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--primary)] hover:text-[var(--primary-hover)] self-start md:self-auto"
             >
               <span>Explore All Projects</span>
               <ArrowRight className="w-4 h-4" />
@@ -168,7 +171,7 @@ export const HomePage = () => {
           </div>
 
           {loading ? (
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {[1, 2, 3].map((n) => (
                 <div key={n} className="rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 space-y-4">
                   <Skeleton className="w-full h-44" />
@@ -278,31 +281,31 @@ export const HomePage = () => {
         </div>
 
         <div className="absolute bottom-0 inset-x-0">
-          <VisibleLongWave fill="var(--surface)" height="80px" accentColor="#7C3AED" secondaryColor="#8B5CF6" />
+          <VisibleLongWave fill="var(--surface)" height="clamp(50px, 8vw, 80px)" accentColor="#7C3AED" secondaryColor="#8B5CF6" />
         </div>
       </section>
 
       {/* 4. TECHNICAL SKILLS SECTION */}
-      <section className="py-24 bg-[var(--surface)] relative">
+      <section className="pt-14 pb-20 sm:py-24 bg-[var(--surface)] relative">
         <div className="max-w-300 mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-16 space-y-2">
+          <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-16 space-y-2">
             <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">
               <Code2 className="w-3.5 h-3.5" />
               <span>Technical Skills</span>
             </div>
-            <h2 className="text-3xl font-extrabold text-[var(--text)] tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[var(--text)] tracking-tight">
               Tools & Technologies
             </h2>
-            <p className="text-sm text-[var(--text-secondary)]">
+            <p className="text-xs sm:text-sm text-[var(--text-secondary)]">
               Organized skill categories covering languages, client interfaces, backend APIs, databases, and development tooling.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
             {skillsGrouped.map((group, idx) => (
               <div
                 key={idx}
-                className="rounded-xl border border-[var(--border)] bg-[var(--card)] p-6 shadow-2xs space-y-4"
+                className="rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-6 shadow-2xs space-y-4"
               >
                 <h3 className="font-bold text-sm text-[var(--text)] border-b border-[var(--border)] pb-2.5 flex items-center gap-2">
                   <span className="w-1.5 h-4 bg-[var(--primary)] rounded-full" />
@@ -324,7 +327,7 @@ export const HomePage = () => {
         </div>
 
         <div className="absolute bottom-0 inset-x-0">
-          <VisibleLongWave fill="var(--background)" height="80px" accentColor="#5B21B6" secondaryColor="#7C3AED" />
+          <VisibleLongWave fill="var(--background)" height="clamp(50px, 8vw, 80px)" accentColor="#5B21B6" secondaryColor="#7C3AED" />
         </div>
       </section>
     </div>

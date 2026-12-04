@@ -1,5 +1,3 @@
-
-import React from 'react';
 import { Link, useParams } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -856,17 +854,12 @@ export const ProjectBuilderPage = () => {
           </div>
         </div>
 
-        <div className="
-          grid grid-cols-3
-          sm:flex sm:items-center
-          gap-2
-          w-full sm:w-auto
-        ">
+        <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 w-full sm:w-auto">
           <button
             type="button"
             onClick={() => setPreviewMode(!previewMode)}
             className={`
-              flex items-center justify-center gap-1.5
+              flex-1 sm:flex-none flex items-center justify-center gap-1.5
               px-2.5 sm:px-3.5 py-2
               rounded-lg border
               text-xs sm:text-sm font-semibold
@@ -887,6 +880,7 @@ export const ProjectBuilderPage = () => {
             size="sm"
             onClick={() => handleSave('draft')}
             loading={saving}
+            className="flex-1 sm:flex-none"
           >
             Save Draft
           </Button>
@@ -896,6 +890,7 @@ export const ProjectBuilderPage = () => {
             size="sm"
             onClick={() => handleSave('published')}
             loading={saving}
+            className="flex-1 sm:flex-none"
           >
             Publish
           </Button>

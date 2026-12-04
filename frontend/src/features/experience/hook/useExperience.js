@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import experienceApi from "../api/experienceApi";
 
 export const useExperience = () => {
-  const { data, isLoading, error, refetch } = useQuery({
+  const { data, isLoading } = useQuery({
     queryKey: ["experienceData"],
     queryFn: async () => {
       const items = await experienceApi.getExperience();
@@ -13,8 +13,6 @@ export const useExperience = () => {
   return {
     experience: data || [],
     loading: isLoading,
-    error: error ? error.response?.data?.message || error.message : null,
-    refetch,
   };
 };
 

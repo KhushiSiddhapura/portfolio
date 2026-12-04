@@ -26,7 +26,7 @@ export const checkAuth = createAsyncThunk(
       if (!token) throw new Error("No token found");
       const data = await authApi.getMe();
       return { user: data.user, token };
-    } catch (error) {
+    } catch {
       localStorage.removeItem("khushi_portfolio_token");
       localStorage.removeItem("khushi_portfolio_user");
       return rejectWithValue("Session expired");

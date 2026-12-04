@@ -17,7 +17,7 @@ export const useAdminExperience = () => {
     try {
       const items = await adminExperienceApi.getExperience();
       setExperience(items || []);
-    } catch (err) {
+    } catch {
       toast.error("Failed to load experience records");
     } finally {
       setLoading(false);
@@ -100,7 +100,7 @@ export const useAdminExperience = () => {
       toast.success("Experience deleted successfully");
       setExperience(experience.filter((e) => e._id !== deleteId));
       setDeleteId(null);
-    } catch (err) {
+    } catch {
       toast.error("Failed to delete experience");
     }
   };
@@ -120,7 +120,6 @@ export const useAdminExperience = () => {
     openEditModal,
     handleSubmit,
     confirmDelete,
-    refetch: fetchExperience,
   };
 };
 

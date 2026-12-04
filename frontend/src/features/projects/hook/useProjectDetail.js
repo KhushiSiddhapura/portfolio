@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import projectsApi from "../api/projectsApi";
 
 export const useProjectDetail = (slug) => {
-  const { data, isLoading, error, refetch } = useQuery({
+  const { data, isLoading, error } = useQuery({
     queryKey: ["projectDetail", slug],
     queryFn: async () => {
       if (!slug) return null;
@@ -18,7 +18,6 @@ export const useProjectDetail = (slug) => {
     navigation: data?.navigation || { prev: null, next: null },
     loading: isLoading,
     error: error ? error.response?.data?.message || error.message : null,
-    refetch,
   };
 };
 

@@ -8,7 +8,6 @@ import EmptyState from '../../../shared/ui/EmptyState';
 export const ProjectsPage = () => {
   const {
     projects,
-    total,
     totalPages,
     currentPage,
     loading,
@@ -27,14 +26,14 @@ export const ProjectsPage = () => {
   };
 
   return (
-    <div className="w-full py-12 md:py-20">
-      <div className="max-w-300 mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+    <div className="w-full py-8 sm:py-12 md:py-20">
+      <div className="max-w-300 mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-10">
         <div className="space-y-3">
           <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">
             <Code2 className="w-3.5 h-3.5" />
             <span>Portfolio Catalog</span>
           </div>
-          <h1 className="text-3xl sm:text-5xl font-extrabold text-[var(--text)] tracking-tight">
+          <h1 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-[var(--text)] tracking-tight leading-tight">
             Projects & Practical Applications
           </h1>
           <p className="text-sm sm:text-base text-[var(--text-secondary)] max-w-2xl leading-relaxed">
@@ -43,14 +42,14 @@ export const ProjectsPage = () => {
         </div>
 
         {/* Search & Filter Toolbar */}
-        <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 p-4 rounded-xl border border-[var(--border)] bg-[var(--surface)]">
+        <div className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 sm:gap-4 p-3.5 sm:p-4 rounded-xl border border-[var(--border)] bg-[var(--surface)]">
           <div className="flex flex-wrap items-center gap-1.5">
             {projectCategories.map((cat) => (
               <button
                 key={cat}
                 type="button"
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-3 py-1.5 text-xs font-medium rounded-lg transition-colors cursor-pointer ${
+                className={`px-2.5 sm:px-3 py-1.5 text-xs font-medium rounded-lg transition-colors cursor-pointer ${
                   selectedCategory === cat
                     ? 'bg-[var(--primary)] text-white shadow-xs'
                     : 'text-[var(--text-secondary)] hover:text-[var(--text)] hover:bg-[var(--card)]'
@@ -61,7 +60,7 @@ export const ProjectsPage = () => {
             ))}
           </div>
 
-          <form onSubmit={handleSearchSubmit} className="relative min-w-65">
+          <form onSubmit={handleSearchSubmit} className="relative w-full md:w-64 lg:w-72 shrink-0">
             <input
               type="text"
               placeholder="Search by title, tech..."
@@ -195,21 +194,21 @@ export const ProjectsPage = () => {
         )}
 
         {totalPages > 1 && (
-          <div className="flex items-center justify-center gap-2 pt-8">
+          <div className="flex items-center justify-center gap-2 pt-6 sm:pt-8">
             <button
               disabled={page <= 1}
               onClick={() => setPage(page - 1)}
-              className="px-3.5 py-1.5 text-xs font-medium rounded-lg border border-[var(--border)] bg-[var(--card)] disabled:opacity-50"
+              className="px-3.5 py-1.5 text-xs font-medium rounded-lg border border-[var(--border)] bg-[var(--card)] disabled:opacity-50 cursor-pointer disabled:cursor-not-allowed"
             >
               Previous
             </button>
-            <span className="text-xs text-[var(--text-muted)] px-3">
+            <span className="text-xs text-[var(--text-muted)] px-2 sm:px-3">
               Page {currentPage} of {totalPages}
             </span>
             <button
               disabled={page >= totalPages}
               onClick={() => setPage(page + 1)}
-              className="px-3.5 py-1.5 text-xs font-medium rounded-lg border border-[var(--border)] bg-[var(--card)] disabled:opacity-50"
+              className="px-3.5 py-1.5 text-xs font-medium rounded-lg border border-[var(--border)] bg-[var(--card)] disabled:opacity-50 cursor-pointer disabled:cursor-not-allowed"
             >
               Next
             </button>

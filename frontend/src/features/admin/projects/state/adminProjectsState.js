@@ -1,13 +1,3 @@
-export const initialProjectsListState = {
-  projects: [],
-  loading: true,
-  search: "",
-  statusFilter: "all",
-  categoryFilter: "All",
-  deleteId: null,
-  deleting: false,
-};
-
 export const initialProjectBuilderSettings = {
   title: "",
   slug: "",

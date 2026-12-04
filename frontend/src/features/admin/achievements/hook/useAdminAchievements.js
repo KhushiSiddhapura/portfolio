@@ -17,7 +17,7 @@ export const useAdminAchievements = () => {
     try {
       const items = await adminAchievementsApi.getAchievements();
       setAchievements(items || []);
-    } catch (err) {
+    } catch {
       toast.error("Failed to load achievements");
     } finally {
       setLoading(false);
@@ -77,7 +77,7 @@ export const useAdminAchievements = () => {
       toast.success("Achievement deleted successfully");
       setAchievements(achievements.filter((a) => a._id !== deleteId));
       setDeleteId(null);
-    } catch (err) {
+    } catch {
       toast.error("Failed to delete achievement");
     }
   };
@@ -97,7 +97,6 @@ export const useAdminAchievements = () => {
     openEditModal,
     handleSubmit,
     confirmDelete,
-    refetch: fetchAchievements,
   };
 };
 

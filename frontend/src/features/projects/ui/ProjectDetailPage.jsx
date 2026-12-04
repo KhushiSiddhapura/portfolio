@@ -1,4 +1,3 @@
-import React from 'react';
 import { useParams, Link } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -52,9 +51,9 @@ export const ProjectDetailPage = () => {
   }
 
   return (
-    <div className="w-full py-12 md:py-16">
-      <div className="max-w-250 mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-        <div className="flex items-center justify-between">
+    <div className="w-full py-8 sm:py-12 md:py-16">
+      <div className="max-w-250 mx-auto px-4 sm:px-6 lg:px-8 space-y-7 sm:space-y-10">
+        <div className="flex items-center justify-between gap-3">
           <Link
             to="/projects"
             className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--primary)] transition-colors"
@@ -86,59 +85,59 @@ export const ProjectDetailPage = () => {
             )}
           </div>
 
-          <h1 className="text-3xl sm:text-5xl font-extrabold text-[var(--text)] tracking-tight leading-tight">
+          <h1 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-[var(--text)] tracking-tight leading-tight break-words">
             {project.title}
           </h1>
 
-          <p className="text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed">
+          <p className="text-sm sm:text-base lg:text-lg text-[var(--text-secondary)] leading-relaxed">
             {project.shortDescription}
           </p>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 p-5 rounded-xl border border-[var(--border)] bg-[var(--surface)] text-xs">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 p-4 sm:p-5 rounded-xl border border-[var(--border)] bg-[var(--surface)] text-xs">
           {project.organization && (
-            <div className="space-y-1">
+            <div className="space-y-1 min-w-0">
               <span className="text-[var(--text-muted)] flex items-center gap-1">
-                <Building className="w-3.5 h-3.5" /> Organization
+                <Building className="w-3.5 h-3.5 shrink-0" /> Organization
               </span>
-              <p className="font-semibold text-[var(--text)]">{project.organization}</p>
+              <p className="font-semibold text-[var(--text)] break-words">{project.organization}</p>
             </div>
           )}
 
           {project.role && (
-            <div className="space-y-1">
+            <div className="space-y-1 min-w-0">
               <span className="text-[var(--text-muted)] flex items-center gap-1">
-                <User className="w-3.5 h-3.5" /> Role
+                <User className="w-3.5 h-3.5 shrink-0" /> Role
               </span>
-              <p className="font-semibold text-[var(--text)]">{project.role}</p>
+              <p className="font-semibold text-[var(--text)] break-words">{project.role}</p>
             </div>
           )}
 
           {project.duration && (
-            <div className="space-y-1">
+            <div className="space-y-1 min-w-0">
               <span className="text-[var(--text-muted)] flex items-center gap-1">
-                <Calendar className="w-3.5 h-3.5" /> Duration
+                <Calendar className="w-3.5 h-3.5 shrink-0" /> Duration
               </span>
-              <p className="font-semibold text-[var(--text)]">{project.duration}</p>
+              <p className="font-semibold text-[var(--text)] break-words">{project.duration}</p>
             </div>
           )}
 
-          <div className="space-y-1">
+          <div className="space-y-1 min-w-0">
             <span className="text-[var(--text-muted)] flex items-center gap-1">
-              <Tag className="w-3.5 h-3.5" /> Type
+              <Tag className="w-3.5 h-3.5 shrink-0" /> Type
             </span>
-            <p className="font-semibold text-[var(--text)]">{project.category}</p>
+            <p className="font-semibold text-[var(--text)] break-words">{project.category}</p>
           </div>
         </div>
 
         {(project.links?.github || project.links?.live) && (
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
             {project.links.live && (
               <a
                 href={project.links.live}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold text-white bg-[var(--primary)] hover:bg-[var(--primary-hover)] shadow-xs transition-colors"
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold text-white bg-[var(--primary)] hover:bg-[var(--primary-hover)] shadow-xs transition-colors"
               >
                 <ExternalLink className="w-4 h-4" />
                 <span>Live Demo</span>
@@ -149,7 +148,7 @@ export const ProjectDetailPage = () => {
                 href={project.links.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold text-[var(--text)] bg-[var(--surface)] hover:bg-[var(--surface-alt)] border border-[var(--border)] transition-colors"
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold text-[var(--text)] bg-[var(--surface)] hover:bg-[var(--surface-alt)] border border-[var(--border)] transition-colors"
               >
                 <Github className="w-4 h-4" />
                 <span>View GitHub Repository</span>
@@ -159,11 +158,11 @@ export const ProjectDetailPage = () => {
         )}
 
         {project.coverImage?.url && (
-          <div className="rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--surface)] shadow-xs">
+          <div className="rounded-xl sm:rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--surface)] shadow-xs">
             <img
               src={project.coverImage.url}
               alt={project.title}
-              className="w-full h-auto max-h-125 object-cover"
+              className="w-full h-auto max-h-64 sm:max-h-96 md:max-h-125 object-cover"
             />
           </div>
         )}
@@ -187,7 +186,7 @@ export const ProjectDetailPage = () => {
         )}
 
         {project.fullDescription && (
-          <div className="text-base text-[var(--text-secondary)] leading-relaxed whitespace-pre-line border-t border-[var(--border)] pt-8">
+          <div className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed whitespace-pre-line border-t border-[var(--border)] pt-6 sm:pt-8">
             {project.fullDescription}
           </div>
         )}
@@ -196,7 +195,7 @@ export const ProjectDetailPage = () => {
         <ProjectContentRenderer blocks={project.contentBlocks} />
 
         {/* Prev / Next navigation */}
-        <div className="pt-10 border-t border-[var(--border)] grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="pt-8 sm:pt-10 border-t border-[var(--border)] grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
           {navigation.prev ? (
             <Link
               to={`/projects/${navigation.prev.slug}`}
@@ -209,21 +208,21 @@ export const ProjectDetailPage = () => {
                 {navigation.prev.title}
               </p>
             </Link>
-          ) : <div />}
+          ) : <div className="hidden sm:block" />}
 
           {navigation.next ? (
             <Link
               to={`/projects/${navigation.next.slug}`}
-              className="p-4 rounded-xl border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--primary)] transition-colors group flex flex-col justify-between text-right"
+              className="p-4 rounded-xl border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--primary)] transition-colors group flex flex-col justify-between text-left sm:text-right"
             >
-              <span className="text-[10px] font-semibold uppercase text-[var(--text-muted)] flex items-center justify-end gap-1">
+              <span className="text-[10px] font-semibold uppercase text-[var(--text-muted)] flex items-center justify-start sm:justify-end gap-1">
                 Next Project <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform" />
               </span>
               <p className="font-bold text-sm text-[var(--text)] group-hover:text-[var(--primary)] transition-colors mt-1">
                 {navigation.next.title}
               </p>
             </Link>
-          ) : <div />}
+          ) : <div className="hidden sm:block" />}
         </div>
       </div>
     </div>

@@ -32,25 +32,25 @@ export const Modal = ({
         onClick={onClose}
       />
 
-      <div className="flex min-h-full items-center justify-center p-4 text-center sm:p-0">
+      <div className="flex min-h-full items-center justify-center p-3 sm:p-4 text-center">
         <div
           className={`relative transform overflow-hidden rounded-xl bg-[var(--card)] border border-[var(--border)] text-left shadow-xl transition-all w-full sm:my-8 ${maxWidth}`}
           onClick={(e) => e.stopPropagation()}
         >
           {/* Header */}
-          <div className="flex items-center justify-between border-b border-[var(--border)] px-6 py-4">
-            <h3 className="text-base font-semibold text-[var(--text)]">{title}</h3>
+          <div className="flex items-center justify-between gap-3 border-b border-[var(--border)] px-4 sm:px-6 py-3.5 sm:py-4">
+            <h3 className="text-sm sm:text-base font-semibold text-[var(--text)] truncate">{title}</h3>
             <button
               type="button"
               onClick={onClose}
-              className="text-[var(--text-muted)] hover:text-[var(--text)] transition-colors p-1 rounded-md"
+              className="text-[var(--text-muted)] hover:text-[var(--text)] transition-colors p-1 rounded-md shrink-0 cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
           </div>
 
           {/* Body */}
-          <div className="px-6 py-5 max-h-[75vh] overflow-y-auto">{children}</div>
+          <div className="px-4 sm:px-6 py-4 sm:py-5 max-h-[75vh] overflow-y-auto">{children}</div>
         </div>
       </div>
     </div>

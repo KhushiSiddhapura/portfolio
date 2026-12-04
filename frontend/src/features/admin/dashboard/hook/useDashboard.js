@@ -6,7 +6,7 @@ export const useDashboard = () => {
   const [data, setData] = useState(initialDashboardState);
 
   const fetchStats = useCallback(async () => {
-    setData((prev) => ({ ...prev, loading: true, error: null }));
+    setData((prev) => ({ ...prev, loading: true }));
     try {
       const stats = await dashboardApi.getStats();
       setData({
@@ -14,15 +14,9 @@ export const useDashboard = () => {
         recentProjects: stats.recentProjects || [],
         recentMessages: stats.recentMessages || [],
         loading: false,
-        error: null,
       });
-    } catch (err) {
-      setData((prev) => ({
-        ...prev,
-        loading: false,
-        error:
-          err.response?.data?.message || "Failed to load dashboard metrics",
-      }));
+    } catch {
+      setData((prev) => ({ ...prev, loading: false }));
     }
   }, []);
 
@@ -30,10 +24,7 @@ export const useDashboard = () => {
     fetchStats();
   }, [fetchStats]);
 
-  return {
-    ...data,
-    refetch: fetchStats,
-  };
+  return data;
 };
 
 export default useDashboard;

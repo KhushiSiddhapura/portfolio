@@ -1,4 +1,3 @@
-import React from 'react';
 import { GraduationCap, Plus, Trash2, Save } from 'lucide-react';
 import useAdminProfile from '../hook/useAdminProfile';
 import Button from '../../../../shared/ui/Button';

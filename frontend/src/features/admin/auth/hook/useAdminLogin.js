@@ -43,7 +43,6 @@ export const useAdminLogin = () => {
     );
     if (loginAdmin.fulfilled.match(result)) {
       toast.success("Welcome back, Admin!");
-      navigate("/admin");
     }
   };
 

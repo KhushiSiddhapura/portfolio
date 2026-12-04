@@ -1,4 +1,4 @@
-import React from 'react';
+import { useId } from 'react';
 
 /**
  * VisibleLongWave - A high-visibility, long curved wave divider with rich, multi-layered visible colors
@@ -12,7 +12,7 @@ export const VisibleLongWave = ({
   className = '',
   height = '72px',
 }) => {
-  const id = React.useId().replace(/:/g, '');
+  const id = useId().replace(/:/g, '');
 
   return (
     <div

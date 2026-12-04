@@ -5,10 +5,6 @@ export const projectsApi = {
     const res = await axiosInstance.get("/projects", { params });
     return res.data;
   },
-  getFeaturedProjects: async () => {
-    const res = await axiosInstance.get("/projects/featured");
-    return res.data.data;
-  },
   getProjectBySlug: async (slug) => {
     const res = await axiosInstance.get(`/projects/${slug}`);
     return res.data.data;

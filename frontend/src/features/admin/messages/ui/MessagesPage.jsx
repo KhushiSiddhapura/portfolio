@@ -1,4 +1,3 @@
-import React from 'react';
 import { Mail, Search, Trash2, CheckCircle2, Clock } from 'lucide-react';
 import useAdminMessages from '../hook/useAdminMessages';
 import Modal from '../../../../shared/ui/Modal';
@@ -88,10 +87,10 @@ export const MessagesManagementPage = () => {
                   : 'border-[var(--border)] bg-[var(--card)] opacity-90'
               }`}
             >
-              <div className="space-y-1 max-w-2xl">
-                <div className="flex items-center gap-2">
+              <div className="space-y-1 min-w-0 max-w-2xl">
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
                   <span className="font-bold text-sm text-[var(--text)]">{m.name}</span>
-                  <span className="text-xs text-[var(--text-muted)] font-mono">
+                  <span className="text-xs text-[var(--text-muted)] font-mono break-all">
                     &lt;{m.email}&gt;
                   </span>
                   {!m.isRead && (
@@ -171,17 +170,17 @@ export const MessagesManagementPage = () => {
               </p>
             </div>
 
-            <div className="flex items-center justify-between pt-4 border-t border-[var(--border)]">
+            <div className="flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-3 pt-4 border-t border-[var(--border)]">
               <a
                 href={`mailto:${viewingMessage.email}?subject=Re: ${encodeURIComponent(
                   viewingMessage.subject || 'Inquiry'
                 )}`}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold text-white bg-[var(--primary)] hover:bg-[var(--primary-hover)]"
+                className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold text-white bg-[var(--primary)] hover:bg-[var(--primary-hover)]"
               >
                 Reply via Email
               </a>
 
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center justify-end gap-2">
                 <Button
                   variant="outline"
                   size="sm"

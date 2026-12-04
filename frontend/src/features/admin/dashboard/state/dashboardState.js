@@ -12,5 +12,4 @@ export const initialDashboardState = {
   recentProjects: [],
   recentMessages: [],
   loading: true,
-  error: null,
 };

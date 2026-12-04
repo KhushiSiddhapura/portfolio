@@ -12,7 +12,7 @@ export const useAdminProfile = () => {
     try {
       const data = await adminProfileApi.getProfile();
       setProfile(data);
-    } catch (err) {
+    } catch {
       toast.error("Failed to load profile details");
     } finally {
       setLoading(false);
@@ -69,7 +69,6 @@ export const useAdminProfile = () => {
     handleSave,
     addEducation,
     removeEducation,
-    refetch: fetchProfile,
   };
 };
 

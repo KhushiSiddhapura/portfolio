@@ -1,4 +1,3 @@
-import React from 'react';
 import {Plus, Edit, Trash2, Calendar} from 'lucide-react';
 import useAdminAchievements from '../hook/useAdminAchievements';
 import {achievementCategories} from '../state/adminAchievementsState';
@@ -119,7 +118,7 @@ export const AchievementsManagementPage = () => {
             />
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className="block text-xs font-semibold uppercase text-[var(--text-secondary)] mb-1">
                 Category

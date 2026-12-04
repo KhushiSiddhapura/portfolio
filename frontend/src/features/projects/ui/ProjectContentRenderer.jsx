@@ -1,4 +1,3 @@
-import React from 'react';
 import { CheckCircle2, Info, AlertTriangle, AlertCircle, Quote, Code2, Layers } from 'lucide-react';
 
 export const ProjectContentRenderer = ({ blocks = [] }) => {
@@ -20,21 +19,21 @@ export const ProjectContentRenderer = ({ blocks = [] }) => {
             const text = data.text || '';
             if (level === 1) {
               return (
-                <h1 key={key} className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text)] mt-8 mb-4 border-b border-[var(--border)] pb-2">
+                <h1 key={key} className="text-xl sm:text-2xl md:text-3xl font-bold tracking-tight text-[var(--text)] mt-6 sm:mt-8 mb-3 sm:mb-4 border-b border-[var(--border)] pb-2 break-words">
                   {text}
                 </h1>
               );
             }
             if (level === 3) {
               return (
-                <h3 key={key} className="text-lg sm:text-xl font-semibold text-[var(--text)] mt-6 mb-2">
+                <h3 key={key} className="text-base sm:text-lg md:text-xl font-semibold text-[var(--text)] mt-5 sm:mt-6 mb-2 break-words">
                   {text}
                 </h3>
               );
             }
             return (
-              <h2 key={key} className="text-xl sm:text-2xl font-bold text-[var(--text)] mt-8 mb-3 flex items-center gap-2">
-                <span className="w-1.5 h-6 bg-[var(--primary)] rounded-full inline-block" />
+              <h2 key={key} className="text-lg sm:text-xl md:text-2xl font-bold text-[var(--text)] mt-6 sm:mt-8 mb-3 flex items-center gap-2 break-words">
+                <span className="w-1.5 h-5 sm:h-6 bg-[var(--primary)] rounded-full inline-block shrink-0" />
                 {text}
               </h2>
             );
@@ -42,7 +41,7 @@ export const ProjectContentRenderer = ({ blocks = [] }) => {
 
           case 'paragraph': {
             return (
-              <p key={key} className="text-base text-[var(--text-secondary)] leading-relaxed whitespace-pre-line">
+              <p key={key} className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed whitespace-pre-line">
                 {data.text}
               </p>
             );
@@ -54,7 +53,7 @@ export const ProjectContentRenderer = ({ blocks = [] }) => {
                 <img
                   src={data.url}
                   alt={data.caption || 'Project visual'}
-                  className="w-full h-auto max-h-125 object-cover"
+                  className="w-full h-auto max-h-72 sm:max-h-125 object-cover"
                   loading="lazy"
                 />
                 {data.caption && (
@@ -119,7 +118,7 @@ export const ProjectContentRenderer = ({ blocks = [] }) => {
           case 'feature-list': {
             const items = data.items || [];
             return (
-              <div key={key} className="my-6 p-6 rounded-xl border border-[var(--border)] bg-[var(--surface)]">
+              <div key={key} className="my-6 p-4 sm:p-6 rounded-xl border border-[var(--border)] bg-[var(--surface)]">
                 {data.title && (
                   <h3 className="text-base font-semibold text-[var(--text)] mb-4 flex items-center gap-2">
                     <CheckCircle2 className="w-5 h-5 text-[var(--primary)]" />
@@ -163,15 +162,15 @@ export const ProjectContentRenderer = ({ blocks = [] }) => {
 
           case 'code-block': {
             return (
-              <div key={key} className="my-6 rounded-xl overflow-hidden border border-[var(--border-strong)] bg-[#1e1e24] text-gray-100 font-mono text-xs shadow-md">
-                <div className="flex items-center justify-between px-4 py-2 border-b border-gray-700/60 bg-[#17171c] text-gray-400">
-                  <div className="flex items-center gap-2">
-                    <Code2 className="w-3.5 h-3.5 text-[var(--primary)]" />
-                    <span>{data.language || 'code'}</span>
+              <div key={key} className="my-6 min-w-0 rounded-xl overflow-hidden border border-[var(--border-strong)] bg-[#1e1e24] text-gray-100 font-mono text-xs shadow-md">
+                <div className="flex items-center justify-between gap-2 px-3 sm:px-4 py-2 border-b border-gray-700/60 bg-[#17171c] text-gray-400">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <Code2 className="w-3.5 h-3.5 text-[var(--primary)] shrink-0" />
+                    <span className="truncate">{data.language || 'code'}</span>
                   </div>
-                  {data.filename && <span className="text-[11px]">{data.filename}</span>}
+                  {data.filename && <span className="text-[11px] truncate">{data.filename}</span>}
                 </div>
-                <pre className="p-4 overflow-x-auto leading-relaxed">
+                <pre className="p-3 sm:p-4 overflow-x-auto leading-relaxed">
                   <code>{data.code}</code>
                 </pre>
               </div>
@@ -180,9 +179,9 @@ export const ProjectContentRenderer = ({ blocks = [] }) => {
 
           case 'quote': {
             return (
-              <blockquote key={key} className="my-6 p-6 rounded-xl border-l-4 border-[var(--primary)] bg-[var(--surface-alt)] italic">
-                <Quote className="w-6 h-6 text-[var(--primary)] mb-2 opacity-50" />
-                <p className="text-base text-[var(--text)] font-medium leading-relaxed">
+              <blockquote key={key} className="my-6 p-4 sm:p-6 rounded-xl border-l-4 border-[var(--primary)] bg-[var(--surface-alt)] italic">
+                <Quote className="w-5 h-5 sm:w-6 sm:h-6 text-[var(--primary)] mb-2 opacity-50" />
+                <p className="text-sm sm:text-base text-[var(--text)] font-medium leading-relaxed">
                   "{data.quote}"
                 </p>
                 {data.author && (
@@ -270,11 +269,11 @@ export const ProjectContentRenderer = ({ blocks = [] }) => {
             const Icon = typeConfig.icon;
 
             return (
-              <div key={key} className={`my-6 p-4 rounded-xl border flex items-start gap-3.5 ${typeConfig.bg}`}>
+              <div key={key} className={`my-6 p-3.5 sm:p-4 rounded-xl border flex items-start gap-3 ${typeConfig.bg}`}>
                 <Icon className={`w-5 h-5 shrink-0 mt-0.5 ${typeConfig.iconColor}`} />
-                <div className="flex-1">
+                <div className="flex-1 min-w-0">
                   {data.title && <h5 className="text-sm font-semibold mb-1">{data.title}</h5>}
-                  <p className="text-sm leading-relaxed">{data.text}</p>
+                  <p className="text-xs sm:text-sm leading-relaxed break-words">{data.text}</p>
                 </div>
               </div>
             );

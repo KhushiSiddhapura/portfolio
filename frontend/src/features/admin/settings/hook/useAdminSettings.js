@@ -20,13 +20,9 @@ export const useAdminSettings = () => {
             ...initialSettingsState.socialLinks,
             ...(res.data.socialLinks || {}),
           },
-          homepageSections: {
-            ...initialSettingsState.homepageSections,
-            ...(res.data.homepageSections || {}),
-          },
         });
       }
-    } catch (err) {
+    } catch {
       toast.error("Failed to load settings");
     } finally {
       setLoading(false);
@@ -51,23 +47,13 @@ export const useAdminSettings = () => {
     }));
   };
 
-  const toggleHomepageSection = (sectionKey) => {
-    setSettings((prev) => ({
-      ...prev,
-      homepageSections: {
-        ...prev.homepageSections,
-        [sectionKey]: !prev.homepageSections[sectionKey],
-      },
-    }));
-  };
-
   const saveSettings = async (e) => {
     if (e) e.preventDefault();
     setSaving(true);
     try {
       await adminSettingsApi.updateSettings(settings);
       toast.success("Website settings updated successfully");
-    } catch (err) {
+    } catch {
       toast.error("Failed to update website settings");
     } finally {
       setSaving(false);
@@ -80,9 +66,7 @@ export const useAdminSettings = () => {
     saving,
     updateField,
     updateSocialLink,
-    toggleHomepageSection,
     saveSettings,
-    refresh: fetchSettings,
   };
 };
 

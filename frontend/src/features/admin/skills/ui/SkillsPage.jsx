@@ -1,4 +1,3 @@
-import React from 'react';
 import {Plus, Edit, Trash2, Eye, EyeOff} from 'lucide-react';
 import useAdminSkills from '../hook/useAdminSkills';
 import {skillCategories} from '../state/adminSkillsState';

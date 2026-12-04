@@ -14,14 +14,13 @@ const startServer = async () => {
   // Auto-seed initial data if database is empty
   await seedInitialData();
 
-  const server = app.listen(PORT, () => {
+  app.listen(PORT, () => {
     console.log(`[Server] Khushi Portfolio API running in ${process.env.NODE_ENV || 'development'} mode on port ${PORT}`);
   });
 
   // Handle unhandled promise rejections
   process.on('unhandledRejection', (err) => {
     console.error(`Unhandled Rejection Error: ${err.message}`);
-    // server.close(() => process.exit(1));
   });
 };
 

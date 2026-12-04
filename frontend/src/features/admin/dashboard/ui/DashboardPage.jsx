@@ -1,4 +1,3 @@
-import React from 'react';
 import {Link} from 'react-router-dom';
 import {
   FolderGit2,
@@ -74,16 +73,16 @@ export const DashboardPage = () => {
   return (
     <div className="space-y-8">
       {/* Top Banner & Quick Actions */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-6 rounded-2xl border border-[var(--border)] bg-[var(--card)]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 sm:p-6 rounded-2xl border border-[var(--border)] bg-[var(--card)]">
         <div>
-          <h2 className="text-xl font-bold text-[var(--text)]">
+          <h2 className="text-lg sm:text-xl font-bold text-[var(--text)]">
             CMS Overview & Controls
           </h2>
           <p className="text-xs text-[var(--text-muted)] mt-1">
             Real-time synchronization with public portfolio website.
           </p>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
           <Link
             to="/admin/projects/new"
             className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold text-white bg-[var(--primary)] hover:bg-[var(--primary-hover)] shadow-xs transition-colors"

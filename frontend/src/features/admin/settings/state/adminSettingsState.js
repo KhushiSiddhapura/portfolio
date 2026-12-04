@@ -7,14 +7,5 @@ export const initialSettingsState = {
   socialLinks: {
     github: "",
     linkedin: "",
-    twitter: "",
-  },
-  homepageSections: {
-    showAbout: true,
-    showProjects: true,
-    showSkills: true,
-    showExperience: true,
-    showAchievements: true,
-    showContact: true,
   },
 };

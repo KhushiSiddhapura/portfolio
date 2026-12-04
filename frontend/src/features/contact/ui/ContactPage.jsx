@@ -1,4 +1,3 @@
-import React from 'react';
 import {Mail, MapPin, Send, Github, Linkedin} from 'lucide-react';
 import useContact from '../hook/useContact';
 import Button from '../../../shared/ui/Button';
@@ -9,14 +8,14 @@ export const ContactPage = () => {
   const settings = useWebsiteSettings();
 
   return (
-    <div className="w-full py-12 md:py-20">
-      <div className="max-w-275 mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+    <div className="w-full py-8 sm:py-12 md:py-20">
+      <div className="max-w-275 mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-12">
         <div className="space-y-3">
           <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">
             <Mail className="w-3.5 h-3.5" />
             <span>Connect</span>
           </div>
-          <h1 className="text-3xl sm:text-5xl font-extrabold text-[var(--text)] tracking-tight">
+          <h1 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-[var(--text)] tracking-tight leading-tight">
             Get in Touch
           </h1>
           <p className="text-sm sm:text-base text-[var(--text-secondary)] max-w-xl leading-relaxed">
@@ -24,9 +23,9 @@ export const ContactPage = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           <div className="lg:col-span-5 space-y-6">
-            <div className="p-6 rounded-2xl border border-[var(--border)] bg-[var(--surface)] space-y-6">
+            <div className="p-5 sm:p-6 rounded-2xl border border-[var(--border)] bg-[var(--surface)] space-y-6">
               <h3 className="font-bold text-base text-[var(--text)]">
                 Direct Contact
               </h3>
@@ -36,13 +35,13 @@ export const ContactPage = () => {
                   <div className="w-10 h-10 rounded-lg bg-[var(--surface-alt)] text-[var(--primary)] flex items-center justify-center shrink-0">
                     <Mail className="w-5 h-5" />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <span className="text-xs text-[var(--text-muted)] block">
                       Email
                     </span>
                     <a
                       href={`mailto:${settings.contactEmail}`}
-                      className="text-sm font-semibold text-[var(--text)] hover:text-[var(--primary)]"
+                      className="text-sm font-semibold text-[var(--text)] hover:text-[var(--primary)] break-all"
                     >
                       {settings.contactEmail}
                     </a>
@@ -71,7 +70,7 @@ export const ContactPage = () => {
                 <span className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)] block mb-3">
                   Online Profiles
                 </span>
-                <div className="flex items-center gap-3">
+                <div className="flex flex-wrap items-center gap-3">
                   <a
                     href={settings.socialLinks.github || undefined}
                     target="_blank"
@@ -98,7 +97,7 @@ export const ContactPage = () => {
           <div className="lg:col-span-7">
             <form
               onSubmit={handleSubmit}
-              className="p-6 sm:p-8 rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-xs space-y-4"
+              className="p-5 sm:p-8 rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-xs space-y-4"
             >
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
