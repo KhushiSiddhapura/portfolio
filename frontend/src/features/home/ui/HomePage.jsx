@@ -9,6 +9,7 @@ import {
 import useHome from '../hook/useHome';
 import VisibleLongWave from '../../../shared/components/svg/VisibleLongWave';
 import { Skeleton } from '../../../shared/ui/Loader';
+import RevealOnScroll from '../../../shared/ui/RevealOnScroll';
 
 export const HomePage = () => {
   const { profile, featuredProjects, skillsGrouped, loading } = useHome();
@@ -76,7 +77,7 @@ export const HomePage = () => {
       <section className="bg-[var(--surface)] relative pt-6 sm:pt-4">
         <div className="max-w-300 mx-auto pb-20 sm:pb-24 px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-center">
-            <div className="lg:col-span-5 space-y-4">
+            <RevealOnScroll className="lg:col-span-5 space-y-4">
               <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>About Developer</span>
@@ -91,54 +92,49 @@ export const HomePage = () => {
               <div className="pt-2">
                 <Link
                   to="/about"
-                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--primary)] hover:text-[var(--primary-hover)] transition-colors"
+                  className="group inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--primary)] hover:text-[var(--primary-hover)] transition-colors"
                 >
                   <span>Read Full Developer Story</span>
-                  <ArrowRight className="w-4 h-4" />
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </Link>
               </div>
-            </div>
+            </RevealOnScroll>
 
             <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
-              <div className="p-6 rounded-2xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary-border)] hover:shadow-lg transition-all duration-300 hover:-translate-y-1 space-y-2.5">
-                <div className="w-10 h-10 rounded-xl bg-[var(--surface-alt)] border border-[var(--primary-border)] text-[var(--primary)] flex items-center justify-center font-bold text-sm shadow-2xs">
-                  01
-                </div>
-                <h4 className="font-bold text-sm text-[var(--text)]">Education at BVM</h4>
-                <p className="text-xs text-[var(--text-muted)] leading-relaxed">
-                  Pursuing B.Tech in Information Technology at Birla Vishvakarma Mahavidyalaya (BVM), Gujarat.
-                </p>
-              </div>
-
-              <div className="p-6 rounded-2xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary-border)] hover:shadow-lg transition-all duration-300 hover:-translate-y-1 space-y-2.5">
-                <div className="w-10 h-10 rounded-xl bg-[var(--surface-alt)] border border-[var(--primary-border)] text-[var(--primary)] flex items-center justify-center font-bold text-sm shadow-2xs">
-                  02
-                </div>
-                <h4 className="font-bold text-sm text-[var(--text)]">Full-Stack Focus</h4>
-                <p className="text-xs text-[var(--text-muted)] leading-relaxed">
-                  React.js, Node.js, Express, MongoDB, PHP, and MySQL for robust, end-to-end digital solutions.
-                </p>
-              </div>
-
-              <div className="p-6 rounded-2xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary-border)] hover:shadow-lg transition-all duration-300 hover:-translate-y-1 space-y-2.5">
-                <div className="w-10 h-10 rounded-xl bg-[var(--surface-alt)] border border-[var(--primary-border)] text-[var(--primary)] flex items-center justify-center font-bold text-sm shadow-2xs">
-                  03
-                </div>
-                <h4 className="font-bold text-sm text-[var(--text)]">Practical Experience</h4>
-                <p className="text-xs text-[var(--text-muted)] leading-relaxed">
-                  Web Development Intern at My Job Grow, actively contributing to modern web engineering workflows.
-                </p>
-              </div>
-
-              <div className="p-6 rounded-2xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary-border)] hover:shadow-lg transition-all duration-300 hover:-translate-y-1 space-y-2.5">
-                <div className="w-10 h-10 rounded-xl bg-[var(--surface-alt)] border border-[var(--primary-border)] text-[var(--primary)] flex items-center justify-center font-bold text-sm shadow-2xs">
-                  04
-                </div>
-                <h4 className="font-bold text-sm text-[var(--text)]">Competitions & UI/UX</h4>
-                <p className="text-xs text-[var(--text-muted)] leading-relaxed">
-                  Awarded 2nd rank in Cracking the Code and top 3 in college Figma UI/UX design challenges.
-                </p>
-              </div>
+              {[
+                {
+                  num: '01',
+                  title: 'Education at BVM',
+                  desc: 'Pursuing B.Tech in Information Technology at Birla Vishvakarma Mahavidyalaya (BVM), Gujarat.',
+                },
+                {
+                  num: '02',
+                  title: 'Full-Stack Focus',
+                  desc: 'React.js, Node.js, Express, MongoDB, PHP, and MySQL for robust, end-to-end digital solutions.',
+                },
+                {
+                  num: '03',
+                  title: 'Practical Experience',
+                  desc: 'Web Development Intern at My Job Grow, actively contributing to modern web engineering workflows.',
+                },
+                {
+                  num: '04',
+                  title: 'Competitions & UI/UX',
+                  desc: 'Awarded 2nd rank in Cracking the Code and top 3 in college Figma UI/UX design challenges.',
+                },
+              ].map((item, idx) => (
+                <RevealOnScroll key={item.num} delay={idx * 75} className="h-full">
+                  <div className="group h-full p-6 rounded-2xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]/50 hover:bg-[var(--surface-alt)]/40 hover:shadow-lg hover:shadow-[var(--primary)]/5 transition-all duration-300 space-y-2.5">
+                    <div className="w-10 h-10 rounded-xl bg-[var(--surface-alt)] border border-[var(--primary-border)] text-[var(--primary)] group-hover:bg-[var(--primary)] group-hover:text-white group-hover:border-[var(--primary)] flex items-center justify-center font-bold text-sm shadow-2xs transition-colors duration-300">
+                      {item.num}
+                    </div>
+                    <h4 className="font-bold text-sm text-[var(--text)]">{item.title}</h4>
+                    <p className="text-xs text-[var(--text-muted)] leading-relaxed">
+                      {item.desc}
+                    </p>
+                  </div>
+                </RevealOnScroll>
+              ))}
             </div>
           </div>
         </div>
@@ -151,7 +147,7 @@ export const HomePage = () => {
       {/* 3. FEATURED PROJECTS SECTION */}
       <section className="pt-14 pb-20 sm:py-24 bg-[var(--background)] relative">
         <div className="max-w-300 mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-12 gap-4">
+          <RevealOnScroll className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-12 gap-4">
             <div>
               <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--primary)] mb-2">
                 <Code2 className="w-3.5 h-3.5" />
@@ -163,12 +159,12 @@ export const HomePage = () => {
             </div>
             <Link
               to="/projects"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--primary)] hover:text-[var(--primary-hover)] self-start md:self-auto"
+              className="group inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--primary)] hover:text-[var(--primary-hover)] self-start md:self-auto"
             >
               <span>Explore All Projects</span>
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </Link>
-          </div>
+          </RevealOnScroll>
 
           {loading ? (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -186,11 +182,9 @@ export const HomePage = () => {
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {featuredProjects.map((project) => (
-                <article
-                  key={project._id}
-                  className="group rounded-2xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between overflow-hidden"
-                >
+              {featuredProjects.map((project, idx) => (
+                <RevealOnScroll key={project._id} delay={idx * 90} className="h-full">
+                  <article className="group h-full rounded-2xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] hover:shadow-xl hover:shadow-[var(--primary)]/10 hover:ring-1 hover:ring-[var(--primary)]/20 transition-all duration-300 flex flex-col justify-between overflow-hidden">
                   <div>
                     <div className="w-full h-48 bg-[var(--surface-alt)] relative overflow-hidden flex items-center justify-center border-b border-[var(--border)]">
                       {project.coverImage?.url ? (
@@ -246,7 +240,7 @@ export const HomePage = () => {
                       className="text-[var(--primary)] hover:text-[var(--primary-hover)] inline-flex items-center gap-1"
                     >
                       <span>View Details</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
+                      <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                     </Link>
 
                     <div className="flex items-center gap-2">
@@ -274,7 +268,8 @@ export const HomePage = () => {
                       )}
                     </div>
                   </div>
-                </article>
+                  </article>
+                </RevealOnScroll>
               ))}
             </div>
           )}
@@ -288,7 +283,7 @@ export const HomePage = () => {
       {/* 4. TECHNICAL SKILLS SECTION */}
       <section className="pt-14 pb-20 sm:py-24 bg-[var(--surface)] relative">
         <div className="max-w-300 mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-16 space-y-2">
+          <RevealOnScroll className="text-center max-w-2xl mx-auto mb-10 sm:mb-16 space-y-2">
             <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">
               <Code2 className="w-3.5 h-3.5" />
               <span>Technical Skills</span>
@@ -299,29 +294,28 @@ export const HomePage = () => {
             <p className="text-xs sm:text-sm text-[var(--text-secondary)]">
               Organized skill categories covering languages, client interfaces, backend APIs, databases, and development tooling.
             </p>
-          </div>
+          </RevealOnScroll>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
             {skillsGrouped.map((group, idx) => (
-              <div
-                key={idx}
-                className="rounded-xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-6 shadow-2xs space-y-4"
-              >
-                <h3 className="font-bold text-sm text-[var(--text)] border-b border-[var(--border)] pb-2.5 flex items-center gap-2">
-                  <span className="w-1.5 h-4 bg-[var(--primary)] rounded-full" />
-                  {group.category}
-                </h3>
-                <div className="flex flex-wrap gap-2">
-                  {group.skills?.map((skill) => (
-                    <div
-                      key={skill._id}
-                      className="px-3 py-1.5 text-xs font-medium rounded-lg bg-[var(--surface-alt)] text-[var(--text)] border border-[var(--primary-border)] hover:border-[var(--primary)] transition-colors flex items-center gap-1.5"
-                    >
-                      <span>{skill.name}</span>
-                    </div>
-                  ))}
+              <RevealOnScroll key={idx} delay={idx * 75} className="h-full">
+                <div className="h-full rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]/50 hover:shadow-md hover:shadow-[var(--primary)]/5 transition-all duration-300 p-5 sm:p-6 shadow-2xs space-y-4">
+                  <h3 className="font-bold text-sm text-[var(--text)] border-b border-[var(--border)] pb-2.5 flex items-center gap-2">
+                    <span className="w-1.5 h-4 bg-[var(--primary)] rounded-full" />
+                    {group.category}
+                  </h3>
+                  <div className="flex flex-wrap gap-2">
+                    {group.skills?.map((skill) => (
+                      <div
+                        key={skill._id}
+                        className="px-3 py-1.5 text-xs font-medium rounded-lg bg-[var(--surface-alt)] text-[var(--text)] border border-[var(--primary-border)] hover:border-[var(--primary)] transition-colors flex items-center gap-1.5"
+                      >
+                        <span>{skill.name}</span>
+                      </div>
+                    ))}
+                  </div>
                 </div>
-              </div>
+              </RevealOnScroll>
             ))}
           </div>
         </div>
