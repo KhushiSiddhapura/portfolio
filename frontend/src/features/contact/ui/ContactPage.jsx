@@ -12,14 +12,14 @@ export const ContactPage = () => {
     <div className="w-full py-8 sm:py-12 md:py-20">
       <div className="max-w-275 mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-12">
         <div className="space-y-3">
-          <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">
+          <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--primary)] animate-hero-enter">
             <Mail className="w-3.5 h-3.5" />
             <span>Connect</span>
           </div>
-          <h1 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-[var(--text)] tracking-tight leading-tight">
+          <h1 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-[var(--text)] tracking-tight leading-tight animate-hero-enter-1">
             Get in Touch
           </h1>
-          <p className="text-sm sm:text-base text-[var(--text-secondary)] max-w-xl leading-relaxed">
+          <p className="text-sm sm:text-base text-[var(--text-secondary)] max-w-xl leading-relaxed animate-hero-enter-2">
             Have a question, an opportunity, or a collaborative proposal? Send a message and let's discuss.
           </p>
         </div>

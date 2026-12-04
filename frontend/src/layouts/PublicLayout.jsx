@@ -8,7 +8,7 @@ export const PublicLayout = () => {
     <WebsiteSettingsProvider>
       <div className="min-h-screen flex flex-col bg-[var(--background)] text-[var(--text)] transition-colors duration-200 print:min-h-0 print:block">
         <Navbar />
-        <main className="flex-1 w-full">
+        <main className="flex-1 w-full overflow-x-clip">
           <Outlet />
         </main>
         <Footer />

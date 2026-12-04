@@ -14,6 +14,7 @@ import { toast } from 'react-toastify';
 import useProjectDetail from '../hook/useProjectDetail';
 import Loader from '../../../shared/ui/Loader';
 import ProjectContentRenderer from './ProjectContentRenderer';
+import RevealOnScroll from '../../../shared/ui/RevealOnScroll';
 
 export const ProjectDetailPage = () => {
   const { slug } = useParams();
@@ -74,7 +75,7 @@ export const ProjectDetailPage = () => {
         </div>
 
         <div className="space-y-4">
-          <div className="flex flex-wrap items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-2.5 animate-hero-enter">
             <span className="text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-md bg-[var(--surface-alt)] text-[var(--primary)] border border-[var(--primary-border)]">
               {project.category}
             </span>
@@ -85,11 +86,11 @@ export const ProjectDetailPage = () => {
             )}
           </div>
 
-          <h1 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-[var(--text)] tracking-tight leading-tight break-words">
+          <h1 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-[var(--text)] tracking-tight leading-tight break-words animate-hero-enter-1">
             {project.title}
           </h1>
 
-          <p className="text-sm sm:text-base lg:text-lg text-[var(--text-secondary)] leading-relaxed">
+          <p className="text-sm sm:text-base lg:text-lg text-[var(--text-secondary)] leading-relaxed animate-hero-enter-2">
             {project.shortDescription}
           </p>
         </div>
@@ -158,37 +159,43 @@ export const ProjectDetailPage = () => {
         )}
 
         {project.coverImage?.url && (
-          <div className="rounded-xl sm:rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--surface)] shadow-xs">
-            <img
-              src={project.coverImage.url}
-              alt={project.title}
-              className="w-full h-auto max-h-64 sm:max-h-96 md:max-h-125 object-cover"
-            />
-          </div>
+          <RevealOnScroll direction="scale">
+            <div className="rounded-xl sm:rounded-2xl overflow-hidden border border-[var(--border)] bg-[var(--surface)] shadow-xs">
+              <img
+                src={project.coverImage.url}
+                alt={project.title}
+                className="w-full h-auto max-h-64 sm:max-h-96 md:max-h-125 object-cover"
+              />
+            </div>
+          </RevealOnScroll>
         )}
 
         {project.technologies?.length > 0 && (
-          <div className="space-y-3 pt-2">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
-              Core Technologies Applied
-            </h3>
-            <div className="flex flex-wrap gap-2">
-              {project.technologies.map((tech, idx) => (
-                <span
-                  key={idx}
-                  className="px-3 py-1.5 text-xs font-medium rounded-lg bg-[var(--surface)] text-[var(--primary)] border border-[var(--border)]"
-                >
-                  {tech}
-                </span>
-              ))}
+          <RevealOnScroll>
+            <div className="space-y-3 pt-2">
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+                Core Technologies Applied
+              </h3>
+              <div className="flex flex-wrap gap-2">
+                {project.technologies.map((tech, idx) => (
+                  <span
+                    key={idx}
+                    className="px-3 py-1.5 text-xs font-medium rounded-lg bg-[var(--surface)] text-[var(--primary)] border border-[var(--border)] hover:border-[var(--primary)] transition-colors"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
             </div>
-          </div>
+          </RevealOnScroll>
         )}
 
         {project.fullDescription && (
-          <div className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed whitespace-pre-line border-t border-[var(--border)] pt-6 sm:pt-8">
-            {project.fullDescription}
-          </div>
+          <RevealOnScroll>
+            <div className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed whitespace-pre-line border-t border-[var(--border)] pt-6 sm:pt-8">
+              {project.fullDescription}
+            </div>
+          </RevealOnScroll>
         )}
 
         {/* Dynamic content blocks */}

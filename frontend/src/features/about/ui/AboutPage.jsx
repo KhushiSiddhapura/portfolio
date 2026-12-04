@@ -25,19 +25,19 @@ export const AboutPage = () => {
       <div className="max-w-300 mx-auto px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 items-center">
           <div className="lg:col-span-8 space-y-3 sm:space-y-4">
-            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">
+            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--primary)] animate-hero-enter">
               <Sparkles className="w-3.5 h-3.5" />
               <span>Developer Profile</span>
             </div>
-            <h1 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-[var(--text)] tracking-tight leading-tight">
+            <h1 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-[var(--text)] tracking-tight leading-tight animate-hero-enter-1">
               About Khushi Siddhapura
             </h1>
-            <p className="text-sm sm:text-base lg:text-lg text-[var(--text-secondary)] leading-relaxed">
+            <p className="text-sm sm:text-base lg:text-lg text-[var(--text-secondary)] leading-relaxed animate-hero-enter-2">
               {profile?.aboutIntroduction}
             </p>
           </div>
 
-          <div className="lg:col-span-4 flex justify-center lg:justify-end">
+          <div className="lg:col-span-4 flex justify-center lg:justify-end animate-hero-portrait">
             <div className="relative w-40 sm:w-52 md:w-56 aspect-4/5 flex items-center justify-center animate-float">
               <img
                 src="/khushi.png"
