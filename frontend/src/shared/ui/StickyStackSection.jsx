@@ -21,7 +21,8 @@ export const StickyStackSection = ({
     const updateStickyOffset = () => {
       const vh = window.innerHeight || 1;
       const height = section.offsetHeight || 0;
-      const stickyTop = Math.min(0, vh - height);
+      const navClearance = window.innerWidth >= 640 ? 74 : 68;
+      const stickyTop = Math.min(navClearance, vh - height);
       section.style.top = `${stickyTop}px`;
     };
 

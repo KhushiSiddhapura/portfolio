@@ -67,7 +67,7 @@ export const HomePage = () => {
       {/* 1. HERO SECTION - STICKY STACKING BASE LAYER */}
       <section
         ref={heroRef}
-        className="sticky top-0 z-10 bg-[var(--background)] overflow-hidden max-w-full"
+        className="sticky top-[68px] sm:top-[74px] z-10 bg-[var(--background)] overflow-hidden max-w-full"
       >
         {/* Soft Aesthetic Aurora & Diffused Glow Background */}
         <div className="absolute inset-0 pointer-events-none overflow-hidden">
@@ -122,12 +122,12 @@ export const HomePage = () => {
 
       {/* 2. ABOUT PREVIEW SECTION - STACKS OVER HERO */}
       <StickyStackSection
-        className="z-20 bg-[var(--surface)] pt-6 sm:pt-4"
+        className="z-20 bg-[var(--surface)] pt-8 sm:pt-10"
         wave={
           <div className="absolute bottom-full inset-x-0 translate-y-[1px] pointer-events-none z-20 drop-shadow-[0_-10px_20px_rgba(124,58,237,0.12)]">
             <VisibleLongWave
               fill="var(--surface)"
-              height="clamp(52px, 8vw, 84px)"
+              height="clamp(68px, 8vw, 88px)"
               accentColor="#7C3AED"
               secondaryColor="#8B5CF6"
             />
@@ -203,7 +203,7 @@ export const HomePage = () => {
         className="z-30 pt-14 pb-20 sm:py-24 bg-[var(--background)]"
         wave={
           <div className="absolute bottom-full inset-x-0 translate-y-[1px] pointer-events-none z-20 drop-shadow-[0_-10px_20px_rgba(24,24,27,0.08)]">
-            <VisibleLongWave fill="var(--background)" height="clamp(50px, 8vw, 80px)" accentColor="#6D28D9" secondaryColor="#A78BFA" />
+            <VisibleLongWave fill="var(--background)" height="clamp(68px, 8vw, 88px)" accentColor="#6D28D9" secondaryColor="#A78BFA" />
           </div>
         }
         contentClassName="max-w-300 mx-auto px-4 sm:px-6 lg:px-8"
@@ -339,7 +339,7 @@ export const HomePage = () => {
       {/* 4. TECHNICAL SKILLS SECTION - STACKS OVER PROJECTS */}
       <section className="relative z-40 pt-14 pb-20 sm:py-24 bg-[var(--surface)]">
         <div className="absolute bottom-full inset-x-0 translate-y-[1px] pointer-events-none z-20 drop-shadow-[0_-10px_20px_rgba(124,58,237,0.10)]">
-          <VisibleLongWave fill="var(--surface)" height="clamp(50px, 8vw, 80px)" accentColor="#7C3AED" secondaryColor="#8B5CF6" />
+          <VisibleLongWave fill="var(--surface)" height="clamp(68px, 8vw, 88px)" accentColor="#7C3AED" secondaryColor="#8B5CF6" />
         </div>
 
         <div className="max-w-300 mx-auto px-4 sm:px-6 lg:px-8">

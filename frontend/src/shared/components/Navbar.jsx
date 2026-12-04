@@ -53,11 +53,17 @@ export const Navbar = () => {
   };
 
   return (
-    <div className="sticky top-0 z-50 w-full pt-3 sm:pt-4 px-3 sm:px-6 pointer-events-none print:hidden">
+    <div
+      className={`sticky top-0 z-50 w-full pt-3 sm:pt-4 pb-2 px-3 sm:px-6 pointer-events-none transition-colors duration-300 print:hidden ${
+        scrolled
+          ? 'bg-linear-to-b from-[var(--background)]/95 via-[var(--background)]/65 to-transparent'
+          : ''
+      }`}
+    >
 
       {/* Floating Island Navbar */}
       <header
-        className={`max-w-280 mx-auto w-full transition-all duration-300 pointer-events-auto rounded-full px-3.5 sm:px-6 py-2.5 border ${scrolled ? 'bg-[var(--card)]/95 backdrop-blur-md border-[var(--border)] shadow-lg' : 'bg-[var(--card)]/85 backdrop-blur-md border-[var(--border)] shadow-md'} flex items-center justify-between gap-2`}
+        className={`max-w-280 mx-auto w-full transition-all duration-300 pointer-events-auto rounded-full px-3.5 sm:px-6 py-2 sm:py-2.5 border ${scrolled ? 'bg-[var(--card)]/95 backdrop-blur-md border-[var(--border)] shadow-lg' : 'bg-[var(--card)]/85 backdrop-blur-md border-[var(--border)] shadow-md'} flex items-center justify-between gap-2`}
       >
 
         {/* Brand Logo & Name */}
