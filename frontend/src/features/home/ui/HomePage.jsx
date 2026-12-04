@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
@@ -10,14 +11,64 @@ import useHome from '../hook/useHome';
 import VisibleLongWave from '../../../shared/components/svg/VisibleLongWave';
 import { Skeleton } from '../../../shared/ui/Loader';
 import RevealOnScroll from '../../../shared/ui/RevealOnScroll';
+import StackRecede from '../../../shared/ui/StackRecede';
 
 export const HomePage = () => {
   const { profile, featuredProjects, skillsGrouped, loading } = useHome();
+  const heroRef = useRef(null);
+  const heroTextRef = useRef(null);
+  const heroPortraitRef = useRef(null);
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    let rafId = null;
+
+    const updateHeroParallax = () => {
+      rafId = null;
+      const hero = heroRef.current;
+      const textEl = heroTextRef.current;
+      const portraitEl = heroPortraitRef.current;
+      if (!hero || !textEl || !portraitEl) return;
+
+      const height = hero.offsetHeight || 1;
+      const progress = Math.min(1, Math.max(0, window.scrollY / height));
+
+      if (progress === 0) {
+        textEl.style.transform = '';
+        textEl.style.opacity = '';
+        portraitEl.style.transform = '';
+        portraitEl.style.opacity = '';
+      } else {
+        textEl.style.transform = `translate3d(0, ${-progress * 36}px, 0) scale(${1 - progress * 0.04})`;
+        textEl.style.opacity = `${Math.max(0.15, 1 - progress * 0.85)}`;
+        portraitEl.style.transform = `translate3d(0, ${progress * 20}px, 0) scale(${1 - progress * 0.06})`;
+        portraitEl.style.opacity = `${Math.max(0.25, 1 - progress * 0.7)}`;
+      }
+    };
+
+    const onScroll = () => {
+      if (rafId === null) {
+        rafId = window.requestAnimationFrame(updateHeroParallax);
+      }
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    updateHeroParallax();
+
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+    };
+  }, []);
 
   return (
-    <div className="w-full overflow-hidden">
-      {/* 1. HERO SECTION - AESTHETIC & EDITORIAL */}
-      <section className="relative bg-[var(--background)] overflow-hidden max-w-full">
+    <div className="w-full overflow-x-clip">
+      {/* 1. HERO SECTION - STICKY STACKING BASE LAYER */}
+      <section
+        ref={heroRef}
+        className="sticky top-0 z-10 bg-[var(--background)] overflow-hidden max-w-full"
+      >
         {/* Soft Aesthetic Aurora & Diffused Glow Background */}
         <div className="absolute inset-0 pointer-events-none overflow-hidden">
           <div className="absolute -top-24 -left-20 w-[22rem] h-[22rem] sm:w-[34rem] sm:h-[34rem] rounded-full bg-linear-to-br from-purple-400/20 via-fuchsia-300/10 to-transparent blur-[90px] sm:blur-[110px] animate-aurora" />
@@ -27,9 +78,12 @@ export const HomePage = () => {
         </div>
 
         {/* Center Stage Container */}
-        <div className="relative max-w-275 mx-auto px-4 sm:px-6 pt-8 sm:pt-0 pb-10 min-h-[430px] sm:min-h-[460px] md:min-h-[500px] flex flex-col items-center sm:items-start justify-end z-10 select-none overflow-hidden">
+        <div className="relative max-w-275 mx-auto px-4 sm:px-6 pt-8 sm:pt-0 pb-14 sm:pb-16 min-h-[430px] sm:min-h-[460px] md:min-h-[500px] flex flex-col items-center sm:items-start justify-end z-10 select-none overflow-hidden">
           {/* Editorial Typography + Tagline Block */}
-          <div className="relative sm:absolute sm:top-[52%] md:top-[54%] sm:left-0 sm:-translate-y-1/2 w-full max-w-full overflow-hidden text-center sm:text-left pointer-events-none select-none z-20 sm:z-0 px-1 sm:px-6 space-y-2 sm:space-y-3">
+          <div
+            ref={heroTextRef}
+            className="relative sm:absolute sm:top-[50%] md:top-[52%] sm:left-0 sm:-translate-y-1/2 w-full max-w-full overflow-hidden text-center sm:text-left pointer-events-none select-none z-20 sm:z-0 px-1 sm:px-6 space-y-2 sm:space-y-3 will-change-[transform,opacity]"
+          >
             {/* Minimal Eyebrow Role Label */}
             <div className="inline-flex items-center justify-center sm:justify-start gap-2.5 animate-hero-enter">
               <span className="hidden sm:inline-block w-7 h-[1.5px] rounded-full bg-linear-to-r from-[var(--primary)] to-violet-400" />
@@ -51,7 +105,10 @@ export const HomePage = () => {
           </div>
 
           {/* Right-Aligned Portrait with Soft Backlit Rim Glow */}
-          <div className="relative z-10 flex flex-col items-center sm:items-end justify-end w-full mt-2 sm:mt-0 animate-hero-portrait">
+          <div
+            ref={heroPortraitRef}
+            className="relative z-10 flex flex-col items-center sm:items-end justify-end w-full mt-2 sm:mt-0 animate-hero-portrait will-change-[transform,opacity]"
+          >
             <div className="absolute bottom-8 sm:bottom-12 right-auto sm:right-8 w-60 h-60 sm:w-88 sm:h-88 md:w-96 md:h-96 bg-linear-to-tr from-[var(--primary)]/30 via-fuchsia-400/15 to-indigo-300/20 rounded-full blur-3xl opacity-80 pointer-events-none animate-pulse" />
 
             <img
@@ -61,9 +118,11 @@ export const HomePage = () => {
             />
           </div>
         </div>
+      </section>
 
-        {/* Sweeping Visible Long Wave at the Bottom */}
-        <div className="absolute bottom-0 inset-x-0 z-20">
+      {/* 2. ABOUT PREVIEW SECTION - STACKS OVER HERO */}
+      <section className="relative z-20 bg-[var(--surface)] pt-6 sm:pt-4">
+        <div className="absolute bottom-full inset-x-0 translate-y-[1px] pointer-events-none z-20 drop-shadow-[0_-10px_20px_rgba(124,58,237,0.12)]">
           <VisibleLongWave
             fill="var(--surface)"
             height="clamp(52px, 8vw, 84px)"
@@ -71,11 +130,8 @@ export const HomePage = () => {
             secondaryColor="#8B5CF6"
           />
         </div>
-      </section>
 
-      {/* 2. ABOUT PREVIEW SECTION */}
-      <section className="bg-[var(--surface)] relative pt-6 sm:pt-4">
-        <div className="max-w-300 mx-auto pb-20 sm:pb-24 px-4 sm:px-6 lg:px-8">
+        <StackRecede className="max-w-300 mx-auto pb-20 sm:pb-24 px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-center">
             <RevealOnScroll direction="left" className="lg:col-span-5 space-y-4">
               <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">
@@ -123,7 +179,7 @@ export const HomePage = () => {
                   desc: 'Awarded 2nd rank in Cracking the Code and top 3 in college Figma UI/UX design challenges.',
                 },
               ].map((item, idx) => (
-                <RevealOnScroll key={item.num} direction="scale" delay={idx * 85} className="h-full">
+                <RevealOnScroll key={item.num} direction="scale" delay={idx * 90} className="h-full">
                   <div className="group h-full p-6 rounded-2xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]/50 hover:bg-[var(--surface-alt)]/40 hover:shadow-lg hover:shadow-[var(--primary)]/5 transition-all duration-300 space-y-2.5">
                     <div className="w-10 h-10 rounded-xl bg-[var(--surface-alt)] border border-[var(--primary-border)] text-[var(--primary)] group-hover:bg-[var(--primary)] group-hover:text-white group-hover:border-[var(--primary)] flex items-center justify-center font-bold text-sm shadow-2xs transition-colors duration-300">
                       {item.num}
@@ -137,16 +193,16 @@ export const HomePage = () => {
               ))}
             </div>
           </div>
-        </div>
-
-        <div className="absolute bottom-0 inset-x-0">
-          <VisibleLongWave fill="var(--background)" height="clamp(50px, 8vw, 80px)" accentColor="#6D28D9" secondaryColor="#A78BFA" />
-        </div>
+        </StackRecede>
       </section>
 
-      {/* 3. FEATURED PROJECTS SECTION */}
-      <section className="pt-14 pb-20 sm:py-24 bg-[var(--background)] relative">
-        <div className="max-w-300 mx-auto px-4 sm:px-6 lg:px-8">
+      {/* 3. FEATURED PROJECTS SECTION - STACKS OVER ABOUT */}
+      <section className="relative z-30 pt-14 pb-20 sm:py-24 bg-[var(--background)]">
+        <div className="absolute bottom-full inset-x-0 translate-y-[1px] pointer-events-none z-20 drop-shadow-[0_-10px_20px_rgba(24,24,27,0.08)]">
+          <VisibleLongWave fill="var(--background)" height="clamp(50px, 8vw, 80px)" accentColor="#6D28D9" secondaryColor="#A78BFA" />
+        </div>
+
+        <StackRecede className="max-w-300 mx-auto px-4 sm:px-6 lg:px-8">
           <RevealOnScroll className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-12 gap-4">
             <div>
               <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--primary)] mb-2">
@@ -183,105 +239,105 @@ export const HomePage = () => {
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {featuredProjects.map((project, idx) => (
-                <RevealOnScroll key={project._id} direction="scale" delay={idx * 95} className="h-full">
+                <RevealOnScroll key={project._id} direction="scale" delay={idx * 100} className="h-full">
                   <article className="group h-full rounded-2xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] hover:shadow-xl hover:shadow-[var(--primary)]/10 hover:ring-1 hover:ring-[var(--primary)]/20 transition-all duration-300 flex flex-col justify-between overflow-hidden">
-                  <div>
-                    <div className="w-full h-48 bg-[var(--surface-alt)] relative overflow-hidden flex items-center justify-center border-b border-[var(--border)]">
-                      {project.coverImage?.url ? (
-                        <img
-                          src={project.coverImage.url}
-                          alt={project.title}
-                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                        />
-                      ) : (
-                        <div className="text-center p-6 space-y-2">
-                          <Code2 className="w-8 h-8 text-[var(--primary)] mx-auto opacity-75" />
-                          <span className="text-xs font-medium text-[var(--text-muted)] block">
-                            {project.category}
-                          </span>
-                        </div>
-                      )}
-                      <span className="absolute top-3 right-3 text-[10px] font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-[var(--card)]/90 backdrop-blur-xs text-[var(--primary)] border border-[var(--primary-border)] shadow-2xs">
-                        {project.category}
-                      </span>
-                    </div>
-
-                    <div className="p-5 space-y-3">
-                      <h3 className="font-bold text-lg text-[var(--text)] group-hover:text-[var(--primary)] transition-colors">
-                        {project.title}
-                      </h3>
-                      <p className="text-xs text-[var(--text-secondary)] line-clamp-3 leading-relaxed">
-                        {project.shortDescription}
-                      </p>
-
-                      {project.technologies?.length > 0 && (
-                        <div className="flex flex-wrap gap-1.5 pt-2">
-                          {project.technologies.slice(0, 4).map((tech, idx) => (
-                            <span
-                              key={idx}
-                              className="px-2 py-0.5 text-[11px] font-medium rounded-md bg-[var(--surface)] text-[var(--text-secondary)] border border-[var(--border)] group-hover:border-[var(--primary-border)] transition-colors"
-                            >
-                              {tech}
+                    <div>
+                      <div className="w-full h-48 bg-[var(--surface-alt)] relative overflow-hidden flex items-center justify-center border-b border-[var(--border)]">
+                        {project.coverImage?.url ? (
+                          <img
+                            src={project.coverImage.url}
+                            alt={project.title}
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                          />
+                        ) : (
+                          <div className="text-center p-6 space-y-2">
+                            <Code2 className="w-8 h-8 text-[var(--primary)] mx-auto opacity-75" />
+                            <span className="text-xs font-medium text-[var(--text-muted)] block">
+                              {project.category}
                             </span>
-                          ))}
-                          {project.technologies.length > 4 && (
-                            <span className="text-[10px] text-[var(--text-muted)] self-center">
-                              +{project.technologies.length - 4}
-                            </span>
-                          )}
-                        </div>
-                      )}
-                    </div>
-                  </div>
+                          </div>
+                        )}
+                        <span className="absolute top-3 right-3 text-[10px] font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-[var(--card)]/90 backdrop-blur-xs text-[var(--primary)] border border-[var(--primary-border)] shadow-2xs">
+                          {project.category}
+                        </span>
+                      </div>
 
-                  <div className="p-5 pt-0 border-t border-transparent flex items-center justify-between text-xs font-semibold">
-                    <Link
-                      to={`/projects/${project.slug}`}
-                      className="text-[var(--primary)] hover:text-[var(--primary-hover)] inline-flex items-center gap-1"
-                    >
-                      <span>View Details</span>
-                      <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-                    </Link>
+                      <div className="p-5 space-y-3">
+                        <h3 className="font-bold text-lg text-[var(--text)] group-hover:text-[var(--primary)] transition-colors">
+                          {project.title}
+                        </h3>
+                        <p className="text-xs text-[var(--text-secondary)] line-clamp-3 leading-relaxed">
+                          {project.shortDescription}
+                        </p>
 
-                    <div className="flex items-center gap-2">
-                      {project.links?.github && (
-                        <a
-                          href={project.links.github}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label="GitHub Repository"
-                          className="text-[var(--text-muted)] hover:text-[var(--primary)] hover:scale-110 transition-all p-1"
-                        >
-                          <Github className="w-3.5 h-3.5" />
-                        </a>
-                      )}
-                      {project.links?.live && (
-                        <a
-                          href={project.links.live}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          aria-label="Live Demo"
-                          className="text-[var(--text-muted)] hover:text-[var(--primary)] hover:scale-110 transition-all p-1"
-                        >
-                          <ExternalLink className="w-3.5 h-3.5" />
-                        </a>
-                      )}
+                        {project.technologies?.length > 0 && (
+                          <div className="flex flex-wrap gap-1.5 pt-2">
+                            {project.technologies.slice(0, 4).map((tech, tIdx) => (
+                              <span
+                                key={tIdx}
+                                className="px-2 py-0.5 text-[11px] font-medium rounded-md bg-[var(--surface)] text-[var(--text-secondary)] border border-[var(--border)] group-hover:border-[var(--primary-border)] transition-colors"
+                              >
+                                {tech}
+                              </span>
+                            ))}
+                            {project.technologies.length > 4 && (
+                              <span className="text-[10px] text-[var(--text-muted)] self-center">
+                                +{project.technologies.length - 4}
+                              </span>
+                            )}
+                          </div>
+                        )}
+                      </div>
                     </div>
-                  </div>
+
+                    <div className="p-5 pt-0 border-t border-transparent flex items-center justify-between text-xs font-semibold">
+                      <Link
+                        to={`/projects/${project.slug}`}
+                        className="text-[var(--primary)] hover:text-[var(--primary-hover)] inline-flex items-center gap-1"
+                      >
+                        <span>View Details</span>
+                        <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                      </Link>
+
+                      <div className="flex items-center gap-2">
+                        {project.links?.github && (
+                          <a
+                            href={project.links.github}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="GitHub Repository"
+                            className="text-[var(--text-muted)] hover:text-[var(--primary)] hover:scale-110 transition-all p-1"
+                          >
+                            <Github className="w-3.5 h-3.5" />
+                          </a>
+                        )}
+                        {project.links?.live && (
+                          <a
+                            href={project.links.live}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="Live Demo"
+                            className="text-[var(--text-muted)] hover:text-[var(--primary)] hover:scale-110 transition-all p-1"
+                          >
+                            <ExternalLink className="w-3.5 h-3.5" />
+                          </a>
+                        )}
+                      </div>
+                    </div>
                   </article>
                 </RevealOnScroll>
               ))}
             </div>
           )}
-        </div>
-
-        <div className="absolute bottom-0 inset-x-0">
-          <VisibleLongWave fill="var(--surface)" height="clamp(50px, 8vw, 80px)" accentColor="#7C3AED" secondaryColor="#8B5CF6" />
-        </div>
+        </StackRecede>
       </section>
 
-      {/* 4. TECHNICAL SKILLS SECTION */}
-      <section className="pt-14 pb-20 sm:py-24 bg-[var(--surface)] relative">
+      {/* 4. TECHNICAL SKILLS SECTION - STACKS OVER PROJECTS */}
+      <section className="relative z-40 pt-14 pb-20 sm:py-24 bg-[var(--surface)]">
+        <div className="absolute bottom-full inset-x-0 translate-y-[1px] pointer-events-none z-20 drop-shadow-[0_-10px_20px_rgba(124,58,237,0.10)]">
+          <VisibleLongWave fill="var(--surface)" height="clamp(50px, 8vw, 80px)" accentColor="#7C3AED" secondaryColor="#8B5CF6" />
+        </div>
+
         <div className="max-w-300 mx-auto px-4 sm:px-6 lg:px-8">
           <RevealOnScroll className="text-center max-w-2xl mx-auto mb-10 sm:mb-16 space-y-2">
             <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">
@@ -298,7 +354,7 @@ export const HomePage = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
             {skillsGrouped.map((group, idx) => (
-              <RevealOnScroll key={idx} delay={idx * 75} className="h-full">
+              <RevealOnScroll key={idx} direction="up" delay={idx * 90} className="h-full">
                 <div className="h-full rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]/50 hover:shadow-md hover:shadow-[var(--primary)]/5 transition-all duration-300 p-5 sm:p-6 shadow-2xs space-y-4">
                   <h3 className="font-bold text-sm text-[var(--text)] border-b border-[var(--border)] pb-2.5 flex items-center gap-2">
                     <span className="w-1.5 h-4 bg-[var(--primary)] rounded-full" />
