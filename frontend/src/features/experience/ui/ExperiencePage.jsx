@@ -1,6 +1,7 @@
 import { Briefcase, Building, MapPin } from 'lucide-react';
 import useExperience from '../hook/useExperience';
 import Loader from '../../../shared/ui/Loader';
+import RevealOnScroll from '../../../shared/ui/RevealOnScroll';
 
 export const ExperiencePage = () => {
   const { experience, loading } = useExperience();
@@ -26,11 +27,12 @@ export const ExperiencePage = () => {
         </div>
 
         <div className="relative border-l-2 border-[var(--primary-border)] ml-2 sm:ml-4 pl-6 sm:pl-8 space-y-6 sm:space-y-10">
-          {experience.map((item) => (
-            <div key={item._id} className="relative group">
-              <span className="absolute -left-7.75 sm:-left-9.75 top-1.5 w-4 h-4 rounded-full bg-[var(--background)] border-2 border-[var(--primary)] group-hover:scale-125 transition-transform" />
+          {experience.map((item, idx) => (
+            <RevealOnScroll key={item._id} direction="right" delay={idx * 90}>
+              <div className="relative group">
+                <span className="absolute -left-7.75 sm:-left-9.75 top-1.5 w-4 h-4 rounded-full bg-[var(--background)] border-2 border-[var(--primary)] group-hover:scale-125 group-hover:bg-[var(--primary)] transition-all" />
 
-              <div className="p-4 sm:p-6 rounded-xl border border-[var(--border)] bg-[var(--card)] space-y-3 shadow-2xs">
+                <div className="p-4 sm:p-6 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]/50 hover:shadow-md transition-all duration-300 space-y-3 shadow-2xs">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-1">
                   <h3 className="font-bold text-base sm:text-lg text-[var(--text)]">{item.position}</h3>
                   <span className="text-xs font-semibold px-2.5 py-1 rounded-md bg-[var(--surface-alt)] text-[var(--primary)] border border-[var(--primary-border)] self-start sm:self-auto shrink-0">
@@ -64,7 +66,8 @@ export const ExperiencePage = () => {
                   </div>
                 )}
               </div>
-            </div>
+              </div>
+            </RevealOnScroll>
           ))}
         </div>
       </div>

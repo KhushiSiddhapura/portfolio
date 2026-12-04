@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import useAbout from '../hook/useAbout';
 import Loader from '../../../shared/ui/Loader';
+import RevealOnScroll from '../../../shared/ui/RevealOnScroll';
 
 export const AboutPage = () => {
   const { profile, experience, achievements, loading } = useAbout();
@@ -47,7 +48,7 @@ export const AboutPage = () => {
           </div>
         </div>
 
-        <div className="p-5 sm:p-8 rounded-2xl border border-[var(--border)] bg-[var(--surface)] space-y-3 sm:space-y-4">
+        <RevealOnScroll className="p-5 sm:p-8 rounded-2xl border border-[var(--border)] bg-[var(--surface)] space-y-3 sm:space-y-4">
           <h2 className="text-lg sm:text-xl font-bold text-[var(--text)] flex items-center gap-2">
             <span className="w-2 h-5 bg-[var(--primary)] rounded-full shrink-0" />
             Developer Journey & Growth
@@ -55,7 +56,7 @@ export const AboutPage = () => {
           <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed whitespace-pre-line">
             {profile?.developerJourney}
           </p>
-        </div>
+        </RevealOnScroll>
 
         <div className="space-y-5 sm:space-y-6">
           <h2 className="text-xl sm:text-2xl font-bold text-[var(--text)] flex items-center gap-2.5">
@@ -65,53 +66,56 @@ export const AboutPage = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
             {profile?.education?.map((edu, idx) => (
-              <div
-                key={idx}
-                className="p-5 sm:p-6 rounded-xl border border-[var(--border)] bg-[var(--card)] space-y-3"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-semibold px-2.5 py-1 rounded-md bg-[var(--surface-alt)] text-[var(--primary)] border border-[var(--primary-border)]">
-                    {edu.duration || 'Pursuing'}
-                  </span>
+              <RevealOnScroll key={idx} delay={idx * 80} className="h-full">
+                <div className="h-full p-5 sm:p-6 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]/50 hover:shadow-md transition-all duration-300 space-y-3">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-semibold px-2.5 py-1 rounded-md bg-[var(--surface-alt)] text-[var(--primary)] border border-[var(--primary-border)]">
+                      {edu.duration || 'Pursuing'}
+                    </span>
+                  </div>
+                  <h3 className="font-bold text-base text-[var(--text)]">{edu.degree}</h3>
+                  <p className="text-xs font-semibold text-[var(--primary)]">{edu.institution}</p>
+                  <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
+                    {edu.description}
+                  </p>
                 </div>
-                <h3 className="font-bold text-base text-[var(--text)]">{edu.degree}</h3>
-                <p className="text-xs font-semibold text-[var(--primary)]">{edu.institution}</p>
-                <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
-                  {edu.description}
-                </p>
-              </div>
+              </RevealOnScroll>
             ))}
           </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-8">
-          <div className="p-5 sm:p-6 rounded-xl border border-[var(--border)] bg-[var(--card)] space-y-4">
-            <h3 className="text-base font-bold text-[var(--text)] flex items-center gap-2">
-              <BookOpen className="w-5 h-5 text-[var(--primary)]" />
-              Technical Interests
-            </h3>
-            <div className="flex flex-wrap gap-2">
-              {(profile?.technicalInterests || []).map((interest, idx) => (
-                <span
-                  key={idx}
-                  className="px-3 py-1.5 text-xs font-medium rounded-lg bg-[var(--surface-alt)] text-[var(--primary)] border border-[var(--primary-border)] flex items-center gap-1.5"
-                >
-                  <CheckCircle2 className="w-3.5 h-3.5" />
-                  {interest}
-                </span>
-              ))}
+          <RevealOnScroll direction="left" className="h-full">
+            <div className="h-full p-5 sm:p-6 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]/50 hover:shadow-md transition-all duration-300 space-y-4">
+              <h3 className="text-base font-bold text-[var(--text)] flex items-center gap-2">
+                <BookOpen className="w-5 h-5 text-[var(--primary)]" />
+                Technical Interests
+              </h3>
+              <div className="flex flex-wrap gap-2">
+                {(profile?.technicalInterests || []).map((interest, idx) => (
+                  <span
+                    key={idx}
+                    className="px-3 py-1.5 text-xs font-medium rounded-lg bg-[var(--surface-alt)] text-[var(--primary)] border border-[var(--primary-border)] hover:bg-[var(--primary)] hover:text-white transition-colors flex items-center gap-1.5"
+                  >
+                    <CheckCircle2 className="w-3.5 h-3.5" />
+                    {interest}
+                  </span>
+                ))}
+              </div>
             </div>
-          </div>
+          </RevealOnScroll>
 
-          <div className="p-5 sm:p-6 rounded-xl border border-[var(--border)] bg-[var(--card)] space-y-4">
-            <h3 className="text-base font-bold text-[var(--text)] flex items-center gap-2">
-              <Sparkles className="w-5 h-5 text-[var(--primary)] shrink-0" />
-              Current Learning Focus
-            </h3>
-            <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
-              {profile?.currentLearningFocus}
-            </p>
-          </div>
+          <RevealOnScroll direction="right" className="h-full">
+            <div className="h-full p-5 sm:p-6 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]/50 hover:shadow-md transition-all duration-300 space-y-4">
+              <h3 className="text-base font-bold text-[var(--text)] flex items-center gap-2">
+                <Sparkles className="w-5 h-5 text-[var(--primary)] shrink-0" />
+                Current Learning Focus
+              </h3>
+              <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
+                {profile?.currentLearningFocus}
+              </p>
+            </div>
+          </RevealOnScroll>
         </div>
 
         <div className="space-y-5 sm:space-y-6">
@@ -130,13 +134,15 @@ export const AboutPage = () => {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
-            {experience.map((exp) => (
-              <div key={exp._id} className="p-5 sm:p-6 rounded-xl border border-[var(--border)] bg-[var(--card)] space-y-2">
-                <span className="text-xs font-semibold text-[var(--primary)]">{exp.startDate} - {exp.endDate || 'Present'}</span>
-                <h3 className="font-bold text-base text-[var(--text)]">{exp.position}</h3>
-                <p className="text-xs font-medium text-[var(--text-secondary)]">{exp.organization}</p>
-                <p className="text-xs text-[var(--text-muted)] leading-relaxed">{exp.description}</p>
-              </div>
+            {experience.map((exp, idx) => (
+              <RevealOnScroll key={exp._id} delay={idx * 80} className="h-full">
+                <div className="h-full p-5 sm:p-6 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]/50 hover:shadow-md transition-all duration-300 space-y-2">
+                  <span className="text-xs font-semibold text-[var(--primary)]">{exp.startDate} - {exp.endDate || 'Present'}</span>
+                  <h3 className="font-bold text-base text-[var(--text)]">{exp.position}</h3>
+                  <p className="text-xs font-medium text-[var(--text-secondary)]">{exp.organization}</p>
+                  <p className="text-xs text-[var(--text-muted)] leading-relaxed">{exp.description}</p>
+                </div>
+              </RevealOnScroll>
             ))}
           </div>
         </div>
@@ -157,19 +163,22 @@ export const AboutPage = () => {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-            {achievements.map((ach) => (
-              <div key={ach._id} className="p-5 rounded-xl border border-[var(--border)] bg-[var(--card)] space-y-2">
-                <span className="text-[10px] font-semibold uppercase text-[var(--primary)] bg-[var(--surface-alt)] px-2 py-0.5 rounded border border-[var(--primary-border)]">
-                  {ach.category}
-                </span>
-                <h3 className="font-bold text-sm text-[var(--text)]">{ach.title}</h3>
-                <p className="text-xs text-[var(--text-muted)] line-clamp-2">{ach.description}</p>
-              </div>
+            {achievements.map((ach, idx) => (
+              <RevealOnScroll key={ach._id} direction="scale" delay={idx * 80} className="h-full">
+                <div className="h-full p-5 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]/50 hover:shadow-md transition-all duration-300 space-y-2">
+                  <span className="text-[10px] font-semibold uppercase text-[var(--primary)] bg-[var(--surface-alt)] px-2 py-0.5 rounded border border-[var(--primary-border)]">
+                    {ach.category}
+                  </span>
+                  <h3 className="font-bold text-sm text-[var(--text)]">{ach.title}</h3>
+                  <p className="text-xs text-[var(--text-muted)] line-clamp-2">{ach.description}</p>
+                </div>
+              </RevealOnScroll>
             ))}
           </div>
         </div>
 
-        <div className="p-5 sm:p-8 rounded-2xl border border-[var(--primary-border)] bg-[var(--surface-alt)] flex flex-col sm:flex-row items-center justify-between gap-5 sm:gap-6">
+        <RevealOnScroll>
+          <div className="p-5 sm:p-8 rounded-2xl border border-[var(--primary-border)] bg-[var(--surface-alt)] flex flex-col sm:flex-row items-center justify-between gap-5 sm:gap-6">
           <div className="space-y-1 text-center sm:text-left">
             <h3 className="text-base sm:text-lg font-bold text-[var(--text)]">Looking for Full Resume Details?</h3>
             <p className="text-xs text-[var(--text-secondary)]">
@@ -183,7 +192,8 @@ export const AboutPage = () => {
             <FileText className="w-4 h-4" />
             <span>View Resume</span>
           </Link>
-        </div>
+          </div>
+        </RevealOnScroll>
       </div>
     </div>
   );

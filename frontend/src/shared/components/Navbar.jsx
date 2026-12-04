@@ -123,7 +123,7 @@ export const Navbar = () => {
 
       {/* Mobile & Tablet Drawer */}
       {isOpen &&
-        <div className="lg:hidden pointer-events-auto max-w-280 mx-auto mt-2 rounded-2xl border border-[var(--border)] bg-[var(--card)]/95 backdrop-blur-xl p-4 shadow-xl space-y-2 max-h-[calc(100vh-5.5rem)] overflow-y-auto">
+        <div className="lg:hidden pointer-events-auto max-w-280 mx-auto mt-2 rounded-2xl border border-[var(--border)] bg-[var(--card)]/95 backdrop-blur-xl p-4 shadow-xl space-y-2 max-h-[calc(100vh-5.5rem)] overflow-y-auto animate-drawer-in">
 
           {/* Navigation Links */}
           <nav className="flex flex-col space-y-1">

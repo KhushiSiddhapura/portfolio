@@ -1,6 +1,20 @@
 import { useEffect, useRef, useState } from 'react';
 
-export const RevealOnScroll = ({ children, delay = 0, className = '' }) => {
+const HIDDEN_CLASSES = {
+  up: 'opacity-0 translate-y-6',
+  left: 'opacity-0 -translate-x-6',
+  right: 'opacity-0 translate-x-6',
+  scale: 'opacity-0 scale-95',
+};
+
+const VISIBLE_CLASSES = 'opacity-100 translate-y-0 translate-x-0 scale-100';
+
+export const RevealOnScroll = ({
+  children,
+  delay = 0,
+  direction = 'up',
+  className = '',
+}) => {
   const ref = useRef(null);
   const [visible, setVisible] = useState(() =>
     typeof window !== 'undefined' &&
@@ -26,12 +40,14 @@ export const RevealOnScroll = ({ children, delay = 0, className = '' }) => {
     return () => observer.disconnect();
   }, [visible]);
 
+  const hiddenClass = HIDDEN_CLASSES[direction] || HIDDEN_CLASSES.up;
+
   return (
     <div
       ref={ref}
       style={{ transitionDelay: `${delay}ms` }}
-      className={`transition-[opacity,transform] duration-600 ease-out will-change-[opacity,transform] ${
-        visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5'
+      className={`transition-[opacity,transform] duration-600 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-[opacity,transform] ${
+        visible ? VISIBLE_CLASSES : hiddenClass
       } ${className}`}
     >
       {children}

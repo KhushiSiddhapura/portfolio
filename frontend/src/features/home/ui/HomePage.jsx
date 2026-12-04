@@ -20,9 +20,9 @@ export const HomePage = () => {
       <section className="relative bg-[var(--background)] overflow-hidden max-w-full">
         {/* Soft Aesthetic Aurora & Diffused Glow Background */}
         <div className="absolute inset-0 pointer-events-none overflow-hidden">
-          <div className="absolute -top-24 -left-20 w-[22rem] h-[22rem] sm:w-[34rem] sm:h-[34rem] rounded-full bg-linear-to-br from-purple-400/20 via-fuchsia-300/10 to-transparent blur-[90px] sm:blur-[110px]" />
-          <div className="absolute bottom-0 right-[2%] w-[24rem] h-[24rem] sm:w-[36rem] sm:h-[36rem] rounded-full bg-linear-to-tl from-[var(--primary)]/25 via-violet-400/15 to-indigo-300/10 blur-[100px] sm:blur-[120px]" />
-          <div className="absolute top-1/3 left-1/3 w-[18rem] h-[14rem] sm:w-[26rem] sm:h-[20rem] rounded-full bg-indigo-400/10 blur-[80px] sm:blur-[100px]" />
+          <div className="absolute -top-24 -left-20 w-[22rem] h-[22rem] sm:w-[34rem] sm:h-[34rem] rounded-full bg-linear-to-br from-purple-400/20 via-fuchsia-300/10 to-transparent blur-[90px] sm:blur-[110px] animate-aurora" />
+          <div className="absolute bottom-0 right-[2%] w-[24rem] h-[24rem] sm:w-[36rem] sm:h-[36rem] rounded-full bg-linear-to-tl from-[var(--primary)]/25 via-violet-400/15 to-indigo-300/10 blur-[100px] sm:blur-[120px] animate-aurora-reverse" />
+          <div className="absolute top-1/3 left-1/3 w-[18rem] h-[14rem] sm:w-[26rem] sm:h-[20rem] rounded-full bg-indigo-400/10 blur-[80px] sm:blur-[100px] animate-aurora" />
           <div className="absolute inset-0 bg-linear-to-b from-transparent via-[var(--primary)]/[0.02] to-[var(--primary)]/[0.06]" />
         </div>
 
@@ -31,7 +31,7 @@ export const HomePage = () => {
           {/* Editorial Typography + Tagline Block */}
           <div className="relative sm:absolute sm:top-[52%] md:top-[54%] sm:left-0 sm:-translate-y-1/2 w-full max-w-full overflow-hidden text-center sm:text-left pointer-events-none select-none z-20 sm:z-0 px-1 sm:px-6 space-y-2 sm:space-y-3">
             {/* Minimal Eyebrow Role Label */}
-            <div className="inline-flex items-center justify-center sm:justify-start gap-2.5">
+            <div className="inline-flex items-center justify-center sm:justify-start gap-2.5 animate-hero-enter">
               <span className="hidden sm:inline-block w-7 h-[1.5px] rounded-full bg-linear-to-r from-[var(--primary)] to-violet-400" />
               <span className="text-[10px] sm:text-xs font-semibold uppercase tracking-[0.18em] sm:tracking-[0.22em] text-[var(--primary)]/90">
                 Full-Stack Developer &bull; UI/UX Crafter
@@ -39,20 +39,20 @@ export const HomePage = () => {
             </div>
 
             {/* Main Display Name */}
-            <h1 className="font-black tracking-[-0.035em] uppercase leading-[0.94] select-none bg-linear-to-r from-purple-600/95 via-violet-500/75 to-indigo-400/55 bg-clip-text text-transparent text-[clamp(2.15rem,10.5vw,3.35rem)] sm:text-[clamp(2.8rem,7.2vw,4.75rem)] md:text-[clamp(3.75rem,7.6vw,5.75rem)] lg:text-[clamp(5.25rem,8.2vw,8.75rem)]">
+            <h1 className="font-black tracking-[-0.035em] uppercase leading-[0.94] select-none bg-linear-to-r from-purple-600/95 via-violet-500/75 to-indigo-400/55 bg-clip-text text-transparent text-[clamp(2.15rem,10.5vw,3.35rem)] sm:text-[clamp(2.8rem,7.2vw,4.75rem)] md:text-[clamp(3.75rem,7.6vw,5.75rem)] lg:text-[clamp(5.25rem,8.2vw,8.75rem)] animate-hero-enter-1">
               KHUSHI <br />
               SIDDHAPURA
             </h1>
 
             {/* Soft Aesthetic One-Line Hook */}
-            <p className="text-xs sm:text-sm font-medium text-[var(--text-secondary)]/85 max-w-xs sm:max-w-md mx-auto sm:mx-0 tracking-wide leading-relaxed">
+            <p className="text-xs sm:text-sm font-medium text-[var(--text-secondary)]/85 max-w-xs sm:max-w-md mx-auto sm:mx-0 tracking-wide leading-relaxed animate-hero-enter-2">
               Turning thoughtful design into clean, scalable web experiences.
             </p>
           </div>
 
           {/* Right-Aligned Portrait with Soft Backlit Rim Glow */}
-          <div className="relative z-10 flex flex-col items-center sm:items-end justify-end w-full mt-2 sm:mt-0">
-            <div className="absolute bottom-8 sm:bottom-12 right-auto sm:right-8 w-60 h-60 sm:w-88 sm:h-88 md:w-96 md:h-96 bg-linear-to-tr from-[var(--primary)]/30 via-fuchsia-400/15 to-indigo-300/20 rounded-full blur-3xl opacity-80 pointer-events-none" />
+          <div className="relative z-10 flex flex-col items-center sm:items-end justify-end w-full mt-2 sm:mt-0 animate-hero-portrait">
+            <div className="absolute bottom-8 sm:bottom-12 right-auto sm:right-8 w-60 h-60 sm:w-88 sm:h-88 md:w-96 md:h-96 bg-linear-to-tr from-[var(--primary)]/30 via-fuchsia-400/15 to-indigo-300/20 rounded-full blur-3xl opacity-80 pointer-events-none animate-pulse" />
 
             <img
               src="/khushi.png"
@@ -77,7 +77,7 @@ export const HomePage = () => {
       <section className="bg-[var(--surface)] relative pt-6 sm:pt-4">
         <div className="max-w-300 mx-auto pb-20 sm:pb-24 px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 items-center">
-            <RevealOnScroll className="lg:col-span-5 space-y-4">
+            <RevealOnScroll direction="left" className="lg:col-span-5 space-y-4">
               <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--primary)]">
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>About Developer</span>
@@ -123,7 +123,7 @@ export const HomePage = () => {
                   desc: 'Awarded 2nd rank in Cracking the Code and top 3 in college Figma UI/UX design challenges.',
                 },
               ].map((item, idx) => (
-                <RevealOnScroll key={item.num} delay={idx * 75} className="h-full">
+                <RevealOnScroll key={item.num} direction="scale" delay={idx * 85} className="h-full">
                   <div className="group h-full p-6 rounded-2xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]/50 hover:bg-[var(--surface-alt)]/40 hover:shadow-lg hover:shadow-[var(--primary)]/5 transition-all duration-300 space-y-2.5">
                     <div className="w-10 h-10 rounded-xl bg-[var(--surface-alt)] border border-[var(--primary-border)] text-[var(--primary)] group-hover:bg-[var(--primary)] group-hover:text-white group-hover:border-[var(--primary)] flex items-center justify-center font-bold text-sm shadow-2xs transition-colors duration-300">
                       {item.num}
@@ -183,7 +183,7 @@ export const HomePage = () => {
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {featuredProjects.map((project, idx) => (
-                <RevealOnScroll key={project._id} delay={idx * 90} className="h-full">
+                <RevealOnScroll key={project._id} direction="scale" delay={idx * 95} className="h-full">
                   <article className="group h-full rounded-2xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] hover:shadow-xl hover:shadow-[var(--primary)]/10 hover:ring-1 hover:ring-[var(--primary)]/20 transition-all duration-300 flex flex-col justify-between overflow-hidden">
                   <div>
                     <div className="w-full h-48 bg-[var(--surface-alt)] relative overflow-hidden flex items-center justify-center border-b border-[var(--border)]">
@@ -219,7 +219,7 @@ export const HomePage = () => {
                           {project.technologies.slice(0, 4).map((tech, idx) => (
                             <span
                               key={idx}
-                              className="px-2 py-0.5 text-[11px] font-medium rounded-md bg-[var(--surface)] text-[var(--text-secondary)] border border-[var(--border)]"
+                              className="px-2 py-0.5 text-[11px] font-medium rounded-md bg-[var(--surface)] text-[var(--text-secondary)] border border-[var(--border)] group-hover:border-[var(--primary-border)] transition-colors"
                             >
                               {tech}
                             </span>
@@ -250,7 +250,7 @@ export const HomePage = () => {
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label="GitHub Repository"
-                          className="text-[var(--text-muted)] hover:text-[var(--text)] p-1"
+                          className="text-[var(--text-muted)] hover:text-[var(--primary)] hover:scale-110 transition-all p-1"
                         >
                           <Github className="w-3.5 h-3.5" />
                         </a>
@@ -261,7 +261,7 @@ export const HomePage = () => {
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label="Live Demo"
-                          className="text-[var(--text-muted)] hover:text-[var(--text)] p-1"
+                          className="text-[var(--text-muted)] hover:text-[var(--primary)] hover:scale-110 transition-all p-1"
                         >
                           <ExternalLink className="w-3.5 h-3.5" />
                         </a>
@@ -308,7 +308,7 @@ export const HomePage = () => {
                     {group.skills?.map((skill) => (
                       <div
                         key={skill._id}
-                        className="px-3 py-1.5 text-xs font-medium rounded-lg bg-[var(--surface-alt)] text-[var(--text)] border border-[var(--primary-border)] hover:border-[var(--primary)] transition-colors flex items-center gap-1.5"
+                        className="px-3 py-1.5 text-xs font-medium rounded-lg bg-[var(--surface-alt)] text-[var(--text)] border border-[var(--primary-border)] hover:bg-[var(--primary)] hover:text-white hover:border-[var(--primary)] hover:scale-105 transition-all duration-200 flex items-center gap-1.5"
                       >
                         <span>{skill.name}</span>
                       </div>

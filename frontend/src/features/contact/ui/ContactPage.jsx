@@ -2,6 +2,7 @@ import {Mail, MapPin, Send, Github, Linkedin} from 'lucide-react';
 import useContact from '../hook/useContact';
 import Button from '../../../shared/ui/Button';
 import { useWebsiteSettings } from '../../../shared/context/WebsiteSettingsContext';
+import RevealOnScroll from '../../../shared/ui/RevealOnScroll';
 
 export const ContactPage = () => {
   const {register, handleSubmit, errors, loading} = useContact ();
@@ -24,7 +25,7 @@ export const ContactPage = () => {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-          <div className="lg:col-span-5 space-y-6">
+          <RevealOnScroll direction="left" className="lg:col-span-5 space-y-6">
             <div className="p-5 sm:p-6 rounded-2xl border border-[var(--border)] bg-[var(--surface)] space-y-6">
               <h3 className="font-bold text-base text-[var(--text)]">
                 Direct Contact
@@ -92,9 +93,9 @@ export const ContactPage = () => {
                 </div>
               </div>
             </div>
-          </div>
+          </RevealOnScroll>
 
-          <div className="lg:col-span-7">
+          <RevealOnScroll direction="right" delay={100} className="lg:col-span-7">
             <form
               onSubmit={handleSubmit}
               className="p-5 sm:p-8 rounded-2xl border border-[var(--border)] bg-[var(--card)] shadow-xs space-y-4"
@@ -178,7 +179,7 @@ export const ContactPage = () => {
                 Send Message
               </Button>
             </form>
-          </div>
+          </RevealOnScroll>
         </div>
       </div>
     </div>

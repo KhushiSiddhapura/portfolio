@@ -4,6 +4,7 @@ import useProjects from '../hook/useProjects';
 import { projectCategories } from '../state/projectsState';
 import { Skeleton } from '../../../shared/ui/Loader';
 import EmptyState from '../../../shared/ui/EmptyState';
+import RevealOnScroll from '../../../shared/ui/RevealOnScroll';
 
 export const ProjectsPage = () => {
   const {
@@ -99,11 +100,9 @@ export const ProjectsPage = () => {
           />
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {projects.map((project) => (
-              <article
-                key={project._id}
-                className="group rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary-border)] hover:shadow-md transition-all duration-300 flex flex-col justify-between overflow-hidden"
-              >
+            {projects.map((project, idx) => (
+              <RevealOnScroll key={project._id} direction="scale" delay={(idx % 3) * 80} className="h-full">
+                <article className="group h-full rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] hover:shadow-lg hover:shadow-[var(--primary)]/10 transition-all duration-300 flex flex-col justify-between overflow-hidden">
                 <div>
                   <div className="w-full h-48 bg-[var(--surface-alt)] relative overflow-hidden flex items-center justify-center border-b border-[var(--border)]">
                     {project.coverImage?.url ? (
@@ -159,7 +158,7 @@ export const ProjectsPage = () => {
                     className="text-[var(--primary)] hover:text-[var(--primary-hover)] inline-flex items-center gap-1"
                   >
                     <span>View Project</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
+                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                   </Link>
 
                   <div className="flex items-center gap-2">
@@ -188,7 +187,8 @@ export const ProjectsPage = () => {
                     )}
                   </div>
                 </div>
-              </article>
+                </article>
+              </RevealOnScroll>
             ))}
           </div>
         )}

@@ -1,6 +1,7 @@
 import {Award, Calendar, Trophy, Palette} from 'lucide-react';
 import useAchievements from '../hook/useAchievements';
 import Loader from '../../../shared/ui/Loader';
+import RevealOnScroll from '../../../shared/ui/RevealOnScroll';
 
 export const AchievementsPage = () => {
   const {achievements, loading} = useAchievements ();
@@ -40,15 +41,13 @@ export const AchievementsPage = () => {
           {achievements.map ((item, idx) => {
             const Icon = getCategoryIcon (item.category);
             return (
-              <div
-                key={item._id || idx}
-                className="p-5 sm:p-6 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary-border)] hover:shadow-xs transition-all space-y-4 flex flex-col justify-between"
-              >
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="w-10 h-10 rounded-lg bg-[var(--surface-alt)] text-[var(--primary)] flex items-center justify-center shrink-0">
-                      <Icon className="w-5 h-5" />
-                    </div>
+              <RevealOnScroll key={item._id || idx} direction="scale" delay={idx * 80} className="h-full">
+                <div className="group h-full p-5 sm:p-6 rounded-xl border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]/50 hover:shadow-md transition-all duration-300 space-y-4 flex flex-col justify-between">
+                  <div className="space-y-3">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="w-10 h-10 rounded-lg bg-[var(--surface-alt)] text-[var(--primary)] group-hover:bg-[var(--primary)] group-hover:text-white flex items-center justify-center shrink-0 transition-colors duration-300">
+                        <Icon className="w-5 h-5" />
+                      </div>
                     <span className="text-[10px] font-semibold uppercase tracking-wider text-[var(--primary)] bg-[var(--surface-alt)] px-2.5 py-1 rounded-md border border-[var(--primary-border)]">
                       {item.category}
                     </span>
@@ -72,7 +71,8 @@ export const AchievementsPage = () => {
                       Verified Milestone
                     </span>
                   </div>}
-              </div>
+                </div>
+              </RevealOnScroll>
             );
           })}
         </div>
